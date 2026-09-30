@@ -9,6 +9,8 @@ import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
+import { useEffect } from 'react';
+import { supabase } from '@/lib/supabase';
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
     return <ThemedText type="small">use browser devtools</ThemedText>;
@@ -28,7 +30,16 @@ function getDevMenuHint() {
   );
 }
 
-export default function HomeScreen() {
+export default function HomeScreen() {useEffect(() => {
+  supabase
+    .from('household')
+    .select('*')
+    .limit(1)
+    .then(({ data, error }) => {
+      console.log('[supabase test] data:', data);
+      console.log('[supabase test] error:', error);
+    });
+}, []);
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
