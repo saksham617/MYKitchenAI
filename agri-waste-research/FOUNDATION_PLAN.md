@@ -104,6 +104,28 @@ Ruled out for now: ragi and paddy straw (cattle feed, not waste [S28, S29]), bag
 - **After a season of data:** quantity, quality and price prediction; a trained image grader; route optimisation; anomaly detection.
 - **Not now:** farmer self-service app, driver app, buyer portals, in-app payments, bidding, forecasting, carbon/ESG products, other crops' screens, Hindi and voice, IoT meters.
 
+**Seasons, weather, transport records and payments (added 12 Oct):**
+- **Season plan:**
+  - Pilot now, on dry days only (October is the wettest, most flood-prone time [S99]).
+  - Scale in the **December–May dry season**.
+  - Fodder peaks **March–May**.
+  - The **June–September** monsoon is for building software and contracts, plus backup wastes: sugarcane trash from mid-July [S102], maize cobs September–November.
+- **Weather module:** a weather snapshot on every listing, pickup and trip; a pickup go/no-go rule; drying advice to farmers; mould and fire alerts. Sources: IMD API, KSNDMC hobli stations, and a commercial forecast API.
+- **Transport module:**
+  - Vehicle and driver records with document expiry (RC, insurance, fitness, permit, PUC, licence).
+  - Measured load capacity per material ("vehicle knowledge").
+  - GPS trail during trips, with consent.
+  - A **count at every hand-over** (farm → truck → buyer).
+  - An automatic trip report.
+- **Logs:** an append-only event diary with photo fingerprints, plus daily and weekly reconciliation.
+- **Payments & deadlines:**
+  - Farmer paid by UPI **within 2 h of pickup**.
+  - Labour paid the same day.
+  - Transporter paid **within 48 h of delivery**, keeping MSME ≤45-day and TDS 194C(6) rules [S106, S107].
+  - Buyer invoiced at delivery, with reminders.
+  - Every job is a task with an owner and a due time.
+- Details: `11_seasons_weather/` and `10_software_foundation/operations_modules.md`.
+
 ---
 
 ## 8. Top risks, kill criteria and open questions
@@ -193,3 +215,11 @@ Ruled out for now: ragi and paddy straw (cattle feed, not waste [S28, S29]), bag
 | **Rule-based grading** | Grades computed from fixed if-then rules, not AI. |
 | **Offline-first** | An app that works without internet and syncs later. |
 | **Row-level security** | Database rules so each user sees only their own rows. |
+| **Geofence** | An invisible circle around a farm or factory on the map; the app notes when a vehicle enters or leaves it. |
+| **Chain of custody / hand-over count** | Counting the goods every time they change hands, so nothing goes missing unnoticed. |
+| **Proof of delivery (POD)** | The buyer's confirmation (count, OTP or signature, photo) that goods arrived. |
+| **Ledger** | A running record of who owes whom and what has been paid. |
+| **SLA / due time** | The agreed deadline for a task (e.g., pay the farmer within 2 hours). |
+| **TDS (194C)** | Tax deducted at source on contractor/transport payments; small transporters (≤10 vehicles) can be exempt with a PAN declaration. |
+| **MSMED Act 45-day rule** | Buyers must pay registered micro/small enterprises within the agreed time (max 45 days). |
+| **Monsoon (SW / NE)** | South-west monsoon June–September (main rains); north-east monsoon October–December. |

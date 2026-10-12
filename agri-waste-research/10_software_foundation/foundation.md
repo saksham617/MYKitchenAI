@@ -10,6 +10,11 @@
 - **The first app version has 3 jobs:** (1) a farmer or field agent lists sheaths with **picture taps**, (2) a field agent **grades, counts and records a pickup**, (3) we (ops) **plan a trip, record the delivery and the buyer's rejects, and see the margin**.
 - **AI on day 1 is honest and small:** a pre-trained image model *suggests* the waste type (a human confirms it), grading is **rule-based** (Stage 2), and margin per tonne is **just arithmetic**. Prediction features (quantity, price, quality, routes) need **a season of data** first.
 - **Log the right things from day one**, so AI is possible later: farm location, sheath counts, grades, moisture, photos, estimated vs actual quantities, times, costs, rejects and reasons, prices.
+- **Four operations modules are core, not extras** (full design in **`operations_modules.md`**):
+  1. **Weather.** Pickup go/no-go, drying advice, mould and fire alerts, and a weather snapshot on every record. The season plan is in `../11_seasons_weather/`.
+  2. **Transport.** Vehicle and driver records with document expiry, measured capacity per material, GPS trip trail, a count at every hand-over (farm → truck → buyer), and automatic trip reports.
+  3. **Logs.** An append-only event diary, photo fingerprints, and daily/weekly reconciliation.
+  4. **Payments and task deadlines.** Farmer paid by UPI within 2 h of pickup, transporter within 48 h of delivery, and buyer invoices raised at delivery with reminders. Every job has an owner and a due time.
 
 ---
 
@@ -107,14 +112,19 @@
 8. **Margin view**: per trip and per sheath/tonne using actual numbers.
 9. **Offline-first** capture (rural network), syncing when online.
 10. **Kannada + English** labels for all field screens.
+11. **Weather snapshot** auto-attached to listings, pickups and trips, plus a simple pickup go/no-go rule.
+12. **Vehicle & driver records** with document photos and expiry alerts, and measured load capacity per material.
+13. **GPS trip trail** from the driver's phone (only during trips, with consent), geofence check-ins, and a one-page trip report.
+14. **Count at each hand-over** (farm → truck → buyer) with mismatch alerts.
+15. **Ledger + receipts + task deadlines**: farmer paid within 2 h of pickup, transporter within 48 h of delivery, buyer reminders.
 
 ### "NOT now" list
 - Farmer self-service app (use agent-assisted listing + SMS first)
-- Driver app (use a WhatsApp trip message)
+- A full driver app (weeks 2–4 use a light trip link: checklist, GPS during the trip, stop check-ins, delivery photo)
 - Processor/buyer portals, ordering, contracts
 - In-app payments/escrow (use UPI and record the ref)
 - Marketplace bidding or dynamic pricing
-- Route optimisation, demand/price forecasting, trained image models
+- Route optimisation, demand/price forecasting, trained image models, weather-based quality prediction, payout-API automation, Vahan verification APIs, fitted GPS trackers
 - Carbon credits, ESG dashboards, traceability reports as a paid product
 - Multiple crops/wastes beyond areca sheath (keep the taxonomy, hide the screens)
 - Hindi (add after Kannada works), voice input
@@ -139,6 +149,20 @@
 | **EventLog** | Append-only record of every change (who, what, when, where): audit trail, dispute resolution, and future anomaly detection. |
 
 *(Pilot extra: **FodderTrial**: household, kg given, acceptance, reported milk change, willingness to pay. This can live as a simple table or a sheet.)*
+
+**Operations entities** (details in `operations_modules.md` §5):
+
+| Entity | Why |
+|---|---|
+| **WeatherSnapshot** | Weather at each listing, pickup, trip and delivery. |
+| **Vehicle** + **VehicleDocument** | Capacity per material ("vehicle knowledge") and RC/insurance/fitness/permit/PUC expiry. |
+| **Driver** | Licence, GPS consent, performance. |
+| **Transporter** | Owner, PAN/TDS declaration, MSME status. |
+| **TripStop** + **GPSPoint** | Route, arrival, wait and departure times. |
+| **CustodyCheck** | Count confirmed at each hand-over. |
+| **Task** | Owner, due time, reminders, escalation. |
+| **LedgerEntry** | Who owes whom, by when, and the paid reference. |
+| **Receipt** | Proof sent to each party. |
 
 **Key relationships:** Farmer 1–n Farm · Farm 1–n WasteListing · WasteListing 1–n Batch · Batch 1–n QualityCheck · Trip n–n Batch (via stops) · Delivery 1–n Batch, n–1 Buyer · Payment links to Batch/Delivery/Trip.
 
