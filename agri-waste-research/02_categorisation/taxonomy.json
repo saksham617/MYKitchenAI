@@ -1,11 +1,19 @@
 {
-  "version": "0.1-pilot",
+  "version": "0.2-multi-region",
+  "regions": {
+    "SOUTH": "Karnataka (pilot)",
+    "NORTH": "Haryana/Punjab (planned)"
+  },
+  "region_note": "Crops without a regions field default to SOUTH; regions control which tiles each user sees.",
   "generated": "2026-10-12",
   "code_format": "CROP.WASTE.FORM.CONDITION",
   "languages": [
     "en",
     "kn",
     "hi"
+  ],
+  "planned_languages": [
+    "pa"
   ],
   "label_note": "Kannada/Hindi labels are draft translations — have a native speaker and 2-3 farmers check them before use.",
   "photo_note": "Each node needs a reference photo (to be taken during the pilot) for tap-to-select screens.",
@@ -772,6 +780,10 @@
         "kn": "ಭತ್ತ",
         "hi": "धान"
       },
+      "regions": [
+        "SOUTH",
+        "NORTH"
+      ],
       "wastes": [
         {
           "code": "STRAW",
@@ -783,10 +795,11 @@
           "field_or_processing": "field",
           "default_unit": "tonnes",
           "typical_conversion": {
-            "soodi_kg": "8-15 (ASSUMPTION)"
+            "soodi_kg": "8-15 (ASSUMPTION)",
+            "bale_kg": "15-25 small square (ASSUMPTION)"
           },
           "fodder_competition": true,
-          "pilot_priority": "paid_input",
+          "pilot_priority": "paid_input_south; lead_north",
           "grading_ref": "STRAW_TRASH",
           "notes": "Fodder; buy only deliberately (e.g. mushroom substrate).",
           "forms": [
@@ -981,6 +994,222 @@
           ]
         }
       ]
+    },
+    {
+      "code": "WHEAT",
+      "label": {
+        "en": "Wheat",
+        "kn": "ಗೋಧಿ",
+        "hi": "गेहूं"
+      },
+      "regions": [
+        "NORTH"
+      ],
+      "wastes": [
+        {
+          "code": "STRAW",
+          "label": {
+            "en": "Straw (bhusa)",
+            "kn": "ಗೋಧಿ ಹುಲ್ಲು",
+            "hi": "भूसा"
+          },
+          "field_or_processing": "field",
+          "default_unit": "tonnes",
+          "typical_conversion": null,
+          "fodder_competition": true,
+          "pilot_priority": "excluded",
+          "grading_ref": "STRAW_TRASH",
+          "notes": "Valuable fodder in the north - do not divert.",
+          "forms": [
+            {
+              "code": "LOOSE",
+              "label": {
+                "en": "Loose pile",
+                "kn": "ಸಡಿಲ ರಾಶಿ",
+                "hi": "खुला ढेर"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            },
+            {
+              "code": "BALED",
+              "label": {
+                "en": "Bales",
+                "kn": "ಬೇಲ್",
+                "hi": "गांठ (बेल)"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "COTTON",
+      "label": {
+        "en": "Cotton",
+        "kn": "ಹತ್ತಿ",
+        "hi": "कपास"
+      },
+      "regions": [
+        "NORTH"
+      ],
+      "wastes": [
+        {
+          "code": "STALK",
+          "label": {
+            "en": "Stalks",
+            "kn": "ಹತ್ತಿ ಕಡ್ಡಿ",
+            "hi": "कपास की लकड़ी (बनछटी)"
+          },
+          "field_or_processing": "field",
+          "default_unit": "tonnes",
+          "typical_conversion": null,
+          "fodder_competition": false,
+          "pilot_priority": "north_offseason",
+          "grading_ref": "GENERIC.FUEL",
+          "notes": "HYPOTHESIS: Oct-Dec, boiler/briquette feedstock.",
+          "forms": [
+            {
+              "code": "LOOSE",
+              "label": {
+                "en": "Loose pile",
+                "kn": "ಸಡಿಲ ರಾಶಿ",
+                "hi": "खुला ढेर"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            },
+            {
+              "code": "CHOPPED",
+              "label": {
+                "en": "Chopped",
+                "kn": "ಕತ್ತರಿಸಿದ",
+                "hi": "कटा हुआ"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            },
+            {
+              "code": "BALED",
+              "label": {
+                "en": "Bales",
+                "kn": "ಬೇಲ್",
+                "hi": "गांठ (बेल)"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MUSTARD",
+      "label": {
+        "en": "Mustard",
+        "kn": "ಸಾಸಿವೆ",
+        "hi": "सरसों"
+      },
+      "regions": [
+        "NORTH"
+      ],
+      "wastes": [
+        {
+          "code": "STALK",
+          "label": {
+            "en": "Stalks / residue",
+            "kn": "ಸಾಸಿವೆ ಕಡ್ಡಿ",
+            "hi": "सरसों की तूड़ी/डंठल"
+          },
+          "field_or_processing": "field",
+          "default_unit": "tonnes",
+          "typical_conversion": null,
+          "fodder_competition": false,
+          "pilot_priority": "north_offseason",
+          "grading_ref": "GENERIC.FUEL",
+          "notes": "HYPOTHESIS: Mar-Apr, boilers/brick kilns.",
+          "forms": [
+            {
+              "code": "LOOSE",
+              "label": {
+                "en": "Loose pile",
+                "kn": "ಸಡಿಲ ರಾಶಿ",
+                "hi": "खुला ढेर"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            },
+            {
+              "code": "BALED",
+              "label": {
+                "en": "Bales",
+                "kn": "ಬೇಲ್",
+                "hi": "गांठ (बेल)"
+              },
+              "conditions": [
+                {
+                  "code": "DRY",
+                  "label": {
+                    "en": "Dry",
+                    "kn": "ಒಣ",
+                    "hi": "सूखा"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "all_codes": [
@@ -1026,6 +1255,13 @@
     "GROUNDNUT.SHELL.LOOSE.DRY",
     "GROUNDNUT.SHELL.BAGGED.DRY",
     "BANANA.PSEUDOSTEM.WHOLE.FRESH",
-    "BANANA.PSEUDOSTEM.CHOPPED.FRESH"
+    "BANANA.PSEUDOSTEM.CHOPPED.FRESH",
+    "WHEAT.STRAW.LOOSE.DRY",
+    "WHEAT.STRAW.BALED.DRY",
+    "COTTON.STALK.LOOSE.DRY",
+    "COTTON.STALK.CHOPPED.DRY",
+    "COTTON.STALK.BALED.DRY",
+    "MUSTARD.STALK.LOOSE.DRY",
+    "MUSTARD.STALK.BALED.DRY"
   ]
 }

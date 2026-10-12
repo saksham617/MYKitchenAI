@@ -30,7 +30,7 @@ Ruled out for now: ragi and paddy straw (cattle feed, not waste [S28, S29]), bag
 
 ## 3. Waste categorisation system (short version)
 
-- **Tree:** Crop → Waste type → Form → Condition, with codes like `ARECA.SHEATH.FLATTENED.DRY` (43 codes in `02_categorisation/taxonomy.json`, with Kannada and Hindi labels).
+- **Tree:** Crop → Waste type → Form → Condition, with codes like `ARECA.SHEATH.FLATTENED.DRY` (50 codes in `02_categorisation/taxonomy.json`, with Kannada and Hindi labels, region-tagged South/North).
 - **Farmer flow:** 3–4 **picture taps** + a **picture-based quantity** ("5 bundles", "a heap as tall as a person"). No typing.
 - **Areca sheath grades (ASSUMPTION thresholds; confirm with units):**
   - **A**: moisture ≤15%, no mould, no tears in the blade, flat width ≥30 cm, light tan, clean → 10–12" plates.
@@ -125,6 +125,22 @@ Ruled out for now: ragi and paddy straw (cattle feed, not waste [S28, S29]), bag
   - Buyer invoiced at delivery, with reminders.
   - Every job is a task with an owner and a due time.
 - Details: `11_seasons_weather/` and `10_software_foundation/operations_modules.md`.
+
+**How the chain works today, and where we fit (added 12 Oct; Stage 12):**
+- **South (Karnataka):** small, informal, cash-and-phone trades, with grading done only at the factory.
+- **North (Haryana/Punjab):** a large, policy-driven paddy-straw system, built on ₹1,000/acre incentives [S112], balers, aggregators, and CBG and power-plant buyers [S116, S118].
+- **Shared limitations:**
+  - scattered small farms [S124];
+  - tight windows (about 3 weeks in the north [S122]);
+  - machine shortages [S111];
+  - storage fires and 15–25% losses [S109];
+  - quality rejections [S116];
+  - late incentive payments [S113];
+  - policy-driven, shock-prone demand [S63, S119];
+  - no reliable data [S117].
+- **Our answer** is an execution layer that works the same in every region: grading at the farm, a count at every hand-over, GPS trips, weather-aware pickups, payment within hours, and clean logs. For the north we add machine booking, storage depots and scheme-proof reports.
+- **Scale plan:** Karnataka pilot now → north go/no-go after January 2027 → preparation February–September → first Haryana cluster in October–November 2027.
+- Details: `12_current_system_gaps/`.
 
 ---
 
@@ -222,4 +238,9 @@ Ruled out for now: ragi and paddy straw (cattle feed, not waste [S28, S29]), bag
 | **SLA / due time** | The agreed deadline for a task (e.g., pay the farmer within 2 hours). |
 | **TDS (194C)** | Tax deducted at source on contractor/transport payments; small transporters (≤10 vehicles) can be exempt with a PAN declaration. |
 | **MSMED Act 45-day rule** | Buyers must pay registered micro/small enterprises within the agreed time (max 45 days). |
+| **Ex-situ / in-situ** | Ex-situ: removing straw from the field (baling) for use elsewhere. In-situ: mixing it back into the soil. |
+| **Aggregator** | A business that collects waste from many farms, stores it and supplies it to industry. |
+| **CHC (custom hiring centre)** | A centre that rents farm machines such as balers. |
+| **Co-firing** | Burning biomass pellets together with coal in power plants. |
+| **Region settings / configuration** | Storing what differs by place (crop, language, season, rules) as data, so one app works everywhere. |
 | **Monsoon (SW / NE)** | South-west monsoon June–September (main rains); north-east monsoon October–December. |

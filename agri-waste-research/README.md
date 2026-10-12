@@ -12,12 +12,13 @@ Research (no application code) for a software-led supply chain that moves agricu
 - **Biggest risk:** the **US FDA import alert on areca-leaf plates (May 2025)** may have pushed down what plate units pay for sheaths. Confirm the price on Day 1.
 - **Economics:** thin margins (~₹0.25–0.32 per sheath in the base case). Break-even needs ~60,000 good sheaths a month (50–150 farms). Week 1 is a ₹15–25k **measurement** pilot.
 - **Backups:** coconut husk/fronds (same villages), and maize cobs/groundnut shells as fuel.
+- **Scale:** designed multi-region from day one. North India (Haryana paddy straw) go/no-go after January 2027; first north season October–November 2027.
 
 ## Folder index
 | Folder / file | Stage | Contents |
 |---|---|---|
 | `01_crops_and_waste/` | 1 | `report.md`, `waste_inventory.csv`: crops, wastes, ratios, seasons, current uses, burning, competition |
-| `02_categorisation/` | 2 | `report.md`, `taxonomy.json` (43 codes, EN/KN/HI), `quality_grading.csv`: tree, quality checks, A/B/C rules, units, standards, photo vs measurement |
+| `02_categorisation/` | 2 | `report.md`, `taxonomy.json` (50 codes, EN/KN/HI, region-tagged), `quality_grading.csv`: tree, quality checks, A/B/C rules, units, standards, photo vs measurement |
 | `03_collection_transport/` | 3 | `report.md`, `cost_model.csv`: collection practices, vehicles, delivered cost/t at 20/50/100 km × 3 scenarios |
 | `04_products/` | 4 | `report.md`, `product_matrix.csv`: 14 products scored; ranked shortlist (**pause-point summary at the top**) |
 | `05_players/` | 5 | `report.md`, `players.csv`: plate units, cocopeat units, research bodies, startups (public info only) |
@@ -28,7 +29,8 @@ Research (no application code) for a software-led supply chain that moves agricu
 | `10_software_foundation/` | 10 | `foundation.md`: roles, tap-to-select design, data to log, honest AI staging, MVP and "not now" list, entities |
 | `11_seasons_weather/` | 11 | `report.md`, `season_calendar.csv`: best months per waste, monsoon timing, how weather drives pickups (added on request) |
 | `10_software_foundation/operations_modules.md` | 10+ | Weather, transport (vehicle, driver, GPS, hand-over counts, trip reports), logs, payments and task deadlines |
-| `SOURCES.md` | all | 108 sources with URL, year, what they support, and whether to verify |
+| `12_current_system_gaps/` | 12 | `report.md` (how the chain works today in South & North India, 19 limitations, software answers), `limitations_matrix.csv`, `scale_north_design.md` (multi-region design, Haryana plan) |
+| `SOURCES.md` | all | 124 sources with URL, year, what they support, and whether to verify |
 
 ## How to read the numbers
 Every important number is tagged:
