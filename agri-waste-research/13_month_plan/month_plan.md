@@ -4,6 +4,7 @@
 
 | Detail file | What's in it |
 |---|---|
+| **`tomorrow_and_trip1_simple.md`** | **Printable: tomorrow's calls hour by hour + Trip 1 (rented car) timetable, roles and packing list** |
 | `first_farm_visit_protocol.md` + `farm_visit_form.csv` | Exactly what to measure and ask on the first farm visits (the form is also the first database design) |
 | `field_itinerary.md` | Trip-by-trip plan: where, when, how to travel, cost |
 | `call_scripts.md` | Who to call this week, with scripts in English and Kannada |
