@@ -27,6 +27,7 @@ Research (no application code) for a software-led supply chain that moves agricu
 | `08_regulation/` | 8 | `report.md`: GST, KSPCB, burning rules, FCO, schemes (pilot vs scale) |
 | `09_pilot/` | 9 | `pilot_plan.md`: choice, farms, metrics, 7-day plan, risks, kill criteria |
 | `10_software_foundation/` | 10 | `foundation.md`: roles, tap-to-select design, data to log, honest AI staging, MVP and "not now" list, entities |
+| `10_software_foundation/feature_backlog.md` | 10+ | **Living feature list** (71 features, build order in waves, status to update as we build) + `feature_backlog.csv` |
 | `11_seasons_weather/` | 11 | `report.md`, `season_calendar.csv`: best months per waste, monsoon timing, how weather drives pickups (added on request) |
 | `10_software_foundation/operations_modules.md` | 10+ | Weather, transport (vehicle, driver, GPS, hand-over counts, trip reports), logs, payments and task deadlines |
 | `12_current_system_gaps/` | 12 | `report.md` (how the chain works today in South & North India, 19 limitations, software answers), `limitations_matrix.csv`, `scale_north_design.md` (multi-region design, Haryana plan) |
