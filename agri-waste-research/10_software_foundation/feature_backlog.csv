@@ -63,10 +63,17 @@ P02,Platform,Feature flags per region,"Switch modules on/off (machine booking, d
 P03,Platform,Admin config screens,"Ops can change prices, grades, taxonomy, languages without a developer",Stage 12,Scale,Should,Idea,NEW
 P04,Platform,Partner API & data export,Buyers/partners pull their delivery data; full export for us,L18,Later,Could,Idea,NEW
 P05,Business,"SaaS / white-label for FPOs, CHCs and other aggregators",Other organisations use our software for their own waste flows — a second revenue line,Business,Later,Could,Idea,NEW
-AI1,AI,Photo → waste-type suggestion (human confirms),Day-1 AI,Stage 10,App v1,Should,Planned,Existing
-AI2,AI,Ops assistant over our own data,Ask 'what was last week's reject rate in Gubbi?' in plain language,Stage 10,Scale,Could,Planned,Existing
+AI1,AI,Photo → waste-type suggestion (human confirms),A ready-made vision AI names the waste in the photo; agent/farmer confirms. No training data needed,Stage 10,App v1,Must,Planned,Existing
+AI2,AI,Ops assistant over our own data,"Ask 'what was last week's reject rate in Gubbi?' in plain language; read-only, cites the records it used",Stage 10,App v1,Should,Planned,Existing
 AI3,AI,Estimate-vs-actual quantity model,Learns how farmer estimates compare with real counts,L15,Later,Could,Planned,Existing
 AI4,AI,Reject & quality prediction (weather + farm + storage days),Warns before a lot goes bad,L12,Later,Could,Planned,Existing
-AI5,AI,Route & load optimisation,Best pickup order and vehicle per day,L1; L9,Later,Could,Planned,Existing
+AI5,AI,Route & load optimisation,"Best pickup order and vehicle per day, using a standard route-planning solver + map distances + each vehicle's capacity — works from day 1 (no history needed); gets better as real travel times are logged",L1; L9,App v1,Should,Planned,Existing
 AI6,AI,Price & demand forecasting,"When to sell, where, at what price",L14,Later,Could,Planned,Existing
-AI7,AI,Farm & vehicle knowledge profiles,System remembers each farm's monthly yield/grade pattern and each vehicle's real capacity — used by every planner,Stage 10+,Scale,Should,Idea,NEW
+AI7,AI,Farm & vehicle knowledge profiles,System remembers each farm's monthly yield/grade pattern and each vehicle's real capacity — used by every planner; starts in Wave 1 from the first trip,Stage 10+,App v1,Should,Idea,NEW
+AI8,AI,Visible-defect suggestion from close-up photos,"Vision AI flags likely mould spots, tears, blackening, soil; agent confirms → feeds the A/B/C grade",L12,App v1,Must,Idea,NEW
+AI9,AI,Photo-based quantity estimate,"AI counts bundles/bales in a photo (or estimates a heap's size against the reference stick) → suggested quantity, farmer/agent confirms",L1; L15,App v1,Should,Idea,NEW
+AI10,AI,Voice-to-listing in Kannada/Hindi,"Farmer speaks ('about 20 bundles of dry areca sheaths, ready on Friday'); speech-to-text + AI fills the listing form for confirmation",L5,App v1,Should,Idea,NEW
+AI11,AI,Starter supply estimate from research,Expected sheaths per farm per month = palms/acres × research ratios (Stage 1–2); every real count updates the farm's own estimate (learning starts from day 1),L15,App v1,Should,Idea,NEW
+AI12,AI,Mould & fire risk score (rules + weather),"Combines moisture reading, days stored, humidity/rain forecast, heat → Low/Medium/High; tuned with pilot data",L11; L12,App v1,Must,Idea,NEW
+AI13,AI,Smart sanity checks (rule-based anomaly flags),"Flags impossible numbers: weight > vehicle capacity, count jumps, same photo reused, payment to a new account — before full ML fraud detection",L10; D02,App v1,Should,Idea,NEW
+AI14,AI,Auto-translated messages & summaries,"Receipts, alerts, trip and dispute summaries generated in the reader's language; key templates reviewed by native speakers",L5,App v1,Should,Idea,NEW

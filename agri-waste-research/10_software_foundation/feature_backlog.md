@@ -39,11 +39,40 @@
 | Wave | When | Features |
 |---|---|---|
 | **0 — Pilot** | Now | No app. Google Sheet + WhatsApp + UPI (see `../09_pilot/pilot_plan.md`) |
-| **1 — App v1 core** (Must) | After the pilot | P01 offline app · D06 roles · D03 consent · F01 picture listing · A01 guided photos · A02 grading · B02 buyer specs · W01 weather go/no-go · T01 vehicle/driver · T02 GPS trip · T06 SOS · M01 ledger & receipts · O04 tasks & deadlines · O02 exception inbox · B03 disputes · M07 live unit economics · D01 event log · W03 region settings · P02 feature flags |
-| **2 — App v1 extras** (Should) | 1–2 months later | F04 earnings card · A04 agent day plan · T05 trip expenses · S04 shredding job cards · B07 multi-buyer routing · O03 KPI dashboard · D04 grievances · F06 tips · AI1 photo suggestion |
+| **1 — App v1 core** (Must) | After the pilot | P01 offline app · D06 roles · D03 consent · F01 picture listing · A01 guided photos · A02 grading · B02 buyer specs · W01 weather go/no-go · T01 vehicle/driver · T02 GPS trip · T06 SOS · M01 ledger & receipts · O04 tasks & deadlines · O02 exception inbox · B03 disputes · M07 live unit economics · D01 event log · W03 region settings · P02 feature flags · **AI (see below): AI1 photo → waste type · AI8 defect suggestion · AI12 mould/fire risk score** |
+| **2 — App v1 extras** (Should) | 1–2 months later | F04 earnings card · A04 agent day plan · T05 trip expenses · S04 shredding job cards · B07 multi-buyer routing · O03 KPI dashboard · D04 grievances · F06 tips · **AI: AI2 ops assistant · AI5 route & load planner · AI7 farm/vehicle profiles · AI9 photo quantity · AI10 voice listing · AI11 starter supply estimate · AI13 sanity checks · AI14 auto-translated messages** |
 | **3 — Scale** | 30+ farms | F02/F03 missed-call & WhatsApp · F07 village champions · A03 QR tags · T03 gate slots · B01 demand board · M02 bulk payouts · M03 account check · M05 GST invoices · M06 receivables · D02 fraud checks · O01 live map · W02 capacity planner · AI7 knowledge profiles · P03 admin config |
 | **4 — North** | Before Oct 2027 | S01 depots · S02 fire/mould monitoring · S03 machine booking · F09 scheme-proof report · X01 farmer-ID links · Hindi/Punjabi packs |
-| **5 — Later** | With data/money | AI3–AI6 prediction · A05 Bluetooth devices · I02 carbon-ready data · X03 marketplace connectors · P04 partner API · P05 SaaS |
+| **5 — Later** | With data/money | AI3 estimate-vs-actual model · AI4 reject prediction · AI6 price/demand forecasting · trained in-house grading model · A05 Bluetooth devices · I02 carbon-ready data · X03 marketplace connectors · P04 partner API · P05 SaaS |
+
+---
+
+---
+
+## AI in Wave 1 (before we add many farms)
+
+**The rule:** AI that works **without our own history** comes in Wave 1. AI that must **learn from our own data** waits for Wave 5, but Wave 1 starts **collecting that data from the first pickup**.
+
+| Wave 1 AI | Why it works now | Guardrail |
+|---|---|---|
+| AI1 Photo → waste type | Ready-made vision AI already knows what leaves, husks and straw look like | Human confirms; every confirmation is saved as a label |
+| AI8 Defect suggestion (mould, tears, soil) | Same vision AI, asked narrow yes/no questions on close-ups | Suggestion only; the agent decides the grade |
+| AI9 Photo quantity estimate | Counting bundles/bales in a photo is a general vision task | Farmer/agent confirms; estimate vs actual is logged |
+| AI10 Voice-to-listing (Kannada/Hindi) | Speech-to-text + AI form filling | Read back to the farmer before saving |
+| AI11 Starter supply estimate | Uses our research ratios (palms × sheaths per palm per month); each real count updates that farm | Shown as a range, labelled "estimate" |
+| AI12 Mould & fire risk score | Rules + weather forecast + moisture readings | Rules are visible and tunable |
+| AI13 Sanity checks | Rules catch impossible numbers before ML fraud detection exists | Flags for review, never auto-punishes |
+| AI5 Route & load planner | A standard route-planning solver needs only map distances and truck capacity | Ops can override the plan |
+| AI7 Farm & vehicle profiles | Starts filling from the first trip | — |
+| AI2 Ops assistant | AI answering questions over our own tables | Read-only; shows the records it used |
+| AI14 Auto-translated messages | AI writes receipts and alerts in the reader's language | Key templates checked by native speakers |
+
+**Waits for data (Wave 5):** estimate-vs-actual model (AI3), reject/quality prediction (AI4), price & demand forecasting (AI6), our own trained grading model. These need roughly one season and thousands of confirmed photos and records. Wave 1 AI generates exactly that data.
+
+**Practical notes:**
+- Vision and voice AI need internet. In offline villages, the app falls back to manual entry and runs the AI when it syncs.
+- Track the cost per AI call.
+- Measure accuracy every month: how often humans override the AI suggestion.
 
 ---
 
@@ -192,13 +221,20 @@
 
 | ID | Feature | What it means | Solves | Phase | Priority | Status | New? |
 |---|---|---|---|---|---|---|---|
-| AI1 | Photo → waste-type suggestion (human confirms) | Day-1 AI | Stage 10 | App v1 | Should | Planned | Existing |
-| AI2 | Ops assistant over our own data | Ask 'what was last week's reject rate in Gubbi?' in plain language | Stage 10 | Scale | Could | Planned | Existing |
+| AI1 | Photo → waste-type suggestion (human confirms) | A ready-made vision AI names the waste in the photo; agent/farmer confirms. No training data needed | Stage 10 | App v1 | Must | Planned | Existing |
+| AI2 | Ops assistant over our own data | Ask 'what was last week's reject rate in Gubbi?' in plain language; read-only, cites the records it used | Stage 10 | App v1 | Should | Planned | Existing |
 | AI3 | Estimate-vs-actual quantity model | Learns how farmer estimates compare with real counts | L15 | Later | Could | Planned | Existing |
 | AI4 | Reject & quality prediction (weather + farm + storage days) | Warns before a lot goes bad | L12 | Later | Could | Planned | Existing |
-| AI5 | Route & load optimisation | Best pickup order and vehicle per day | L1; L9 | Later | Could | Planned | Existing |
+| AI5 | Route & load optimisation | Best pickup order and vehicle per day, using a standard route-planning solver + map distances + each vehicle's capacity — works from day 1 (no history needed); gets better as real travel times are logged | L1; L9 | App v1 | Should | Planned | Existing |
 | AI6 | Price & demand forecasting | When to sell, where, at what price | L14 | Later | Could | Planned | Existing |
-| AI7 | Farm & vehicle knowledge profiles | System remembers each farm's monthly yield/grade pattern and each vehicle's real capacity — used by every planner | Stage 10+ | Scale | Should | Idea | NEW |
+| AI7 | Farm & vehicle knowledge profiles | System remembers each farm's monthly yield/grade pattern and each vehicle's real capacity — used by every planner; starts in Wave 1 from the first trip | Stage 10+ | App v1 | Should | Idea | NEW |
+| AI8 | Visible-defect suggestion from close-up photos | Vision AI flags likely mould spots, tears, blackening, soil; agent confirms → feeds the A/B/C grade | L12 | App v1 | Must | Idea | NEW |
+| AI9 | Photo-based quantity estimate | AI counts bundles/bales in a photo (or estimates a heap's size against the reference stick) → suggested quantity, farmer/agent confirms | L1; L15 | App v1 | Should | Idea | NEW |
+| AI10 | Voice-to-listing in Kannada/Hindi | Farmer speaks ('about 20 bundles of dry areca sheaths, ready on Friday'); speech-to-text + AI fills the listing form for confirmation | L5 | App v1 | Should | Idea | NEW |
+| AI11 | Starter supply estimate from research | Expected sheaths per farm per month = palms/acres × research ratios (Stage 1–2); every real count updates the farm's own estimate (learning starts from day 1) | L15 | App v1 | Should | Idea | NEW |
+| AI12 | Mould & fire risk score (rules + weather) | Combines moisture reading, days stored, humidity/rain forecast, heat → Low/Medium/High; tuned with pilot data | L11; L12 | App v1 | Must | Idea | NEW |
+| AI13 | Smart sanity checks (rule-based anomaly flags) | Flags impossible numbers: weight > vehicle capacity, count jumps, same photo reused, payment to a new account — before full ML fraud detection | L10; D02 | App v1 | Should | Idea | NEW |
+| AI14 | Auto-translated messages & summaries | Receipts, alerts, trip and dispute summaries generated in the reader's language; key templates reviewed by native speakers | L5 | App v1 | Should | Idea | NEW |
 
 ---
 

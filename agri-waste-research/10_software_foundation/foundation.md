@@ -10,7 +10,7 @@
 - **The first app version has 3 jobs:** (1) a farmer or field agent lists sheaths with **picture taps**, (2) a field agent **grades, counts and records a pickup**, (3) we (ops) **plan a trip, record the delivery and the buyer's rejects, and see the margin**.
 - **AI on day 1 is honest and small:** a pre-trained image model *suggests* the waste type (a human confirms it), grading is **rule-based** (Stage 2), and margin per tonne is **just arithmetic**. Prediction features (quantity, price, quality, routes) need **a season of data** first.
 - **Log the right things from day one**, so AI is possible later: farm location, sheath counts, grades, moisture, photos, estimated vs actual quantities, times, costs, rejects and reasons, prices.
-- **The full, living feature list** (71 features, with phase, priority and status, updated as we build) is in **`feature_backlog.md`** / `feature_backlog.csv`.
+- **The full, living feature list** (78 features, with phase, priority and status, updated as we build; includes the **AI-in-Wave-1** plan) is in **`feature_backlog.md`** / `feature_backlog.csv`.
 - **Built for many regions from day one, not just Bengaluru.** Region, crop calendar, languages, units, grading rules, prices, schemes and tax settings are **data per region**. Modules such as machine booking, storage depots and forward contracts are designed now and switched on when we enter Haryana. See `../12_current_system_gaps/scale_north_design.md`; the limitations this system fixes are in `../12_current_system_gaps/report.md`.
 - **Four operations modules are core, not extras** (full design in **`operations_modules.md`**):
   1. **Weather.** Pickup go/no-go, drying advice, mould and fire alerts, and a weather snapshot on every record. The season plan is in `../11_seasons_weather/`.
@@ -74,7 +74,7 @@
 
 ## 5. AI/ML, staged honestly
 
-### Works on day 1 (no historical data needed)
+### Works on day 1 (no historical data needed); the full Wave 1 AI list is in `feature_backlog.md`
 | Feature | How | Guardrail |
 |---|---|---|
 | **Waste-type suggestion from a photo** | A general pre-trained image model (zero-shot classification or a vision-capable LLM) picks among the few crop/waste options on screen | Always **human-confirmed**; log the confirmation as a label |
