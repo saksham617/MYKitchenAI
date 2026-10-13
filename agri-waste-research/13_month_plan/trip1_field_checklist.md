@@ -1,6 +1,6 @@
 # Trip 1 field checklist (Fri 16 Oct): print, carry, tick, record
 
-*How it works: go stop by stop. For each item, **ask/observe → write the answer → tick ☐**. Photos and GPS have their own boxes. At the end of each stop, check that every box is ticked or marked "N/A" before leaving. The **same columns** are in `trip1_sheet_templates/` (Google Sheet), so tonight's typing becomes the first rows of our database.*
+*How it works: go stop by stop. For each item, **ask/observe → write the answer → tick ☐**. Photos and GPS have their own boxes. At the end of each stop, check that every box is ticked or marked "N/A" before leaving. The **same columns** are in `Field_Data_Workbook.xlsx` (Google Sheet; schema in `database_schema/`), so tonight's typing becomes the first rows of our database.*
 
 ---
 
@@ -39,7 +39,7 @@
 ### 0.4 Where answers go during the day
 - **Primary:** this printed checklist (pen). Works offline and is fast.
 - **Optional:** voice notes. Record answers *only if the person agrees* ("Can I record so I don't miss anything?"). Name the voice note with the place code.
-- **Tonight:** type everything into the Google Sheet tabs (`trip1_sheet_templates/`).
+- **Tonight:** type everything into the Field Data sheet (`Field_Data_Workbook.xlsx`).
 
 ### 0.5 Who does what
 - **Saksham:** leads; reads the checklist; writes answers; ticks boxes; takes GPS.
@@ -244,7 +244,7 @@ Score each farm 0–2 on each item (0 = no, 1 = partly, 2 = yes):
 
 ## PART 6 — Tonight (90 minutes, do it the same night)
 ☐ Copy all photos from both phones → folders by place code (`GUB-02_2026-10-16`) → upload to the shared Drive
-☐ Type every checklist answer into the Sheet tabs (`trip1_sheet_templates/`)
+☐ Type every checklist answer into the Field Data sheet (`Field_Data_Workbook.xlsx`)
 ☐ Check: every place has GPS, a slate photo and all boxes ticked or "N/A"
 ☐ Sample sheaths: weigh each bag if possible; leave 1 bag to sun-dry and weigh again after 2 days
 ☐ Write 5 lines: "What surprised us" and "What we got wrong in our assumptions"
@@ -254,12 +254,16 @@ Score each farm 0–2 on each item (0 = no, 1 = partly, 2 = yes):
 ---
 
 ## How this becomes our database (for the software side)
-| Checklist part | Sheet tab | App table (future) |
-|---|---|---|
-| Place codes + GPS | `places` | `Farm.location`, `Buyer.location` |
-| Part 2 (KVK) | `contacts` | `Contact` |
-| Part 3 (unit) | `buyer_visits` | `Buyer`, `BuyerSpec` (price per grade, reject rules, min size) |
-| Part 4 A–G | `farm_visits` | `Farmer`, `Farm`, `Listing` |
-| Part 4 H (quick count) | `sample_counts` | `SampleCount`, `QualityCheck` |
-| Photos | `photos` | `Photo` (file, place code, category, GPS, time) |
-| Part 5 + costs | `trips` | `Trip`, `Task` |
+| Checklist part | Table (tab) |
+|---|---|
+| Place codes + GPS | `farms` (GUB-xx), `organisations` (KVK, units) |
+| Part 2 (KVK) | `organisations`, `contacts`, `interactions` |
+| Part 3 (unit) | `buyer_profiles`, `buyer_specs` (price per grade, reject rules, min size), `contacts`, `interactions` |
+| Part 4 A | `farmers` |
+| Part 4 B, E, F | `farms` |
+| Part 4 C, D, G, I | `farm_visits` |
+| Part 4 H (quick count) | `sample_counts` |
+| Photos | `photos` (file, entity, category, grade, GPS, time) |
+| Vehicle contacts | `organisations` (type Transporter), `vehicles`, `drivers` |
+| Weather | `weather` |
+| Part 5 decisions, follow-ups | `tasks` |

@@ -32,7 +32,7 @@ Research (no application code) for a software-led supply chain that moves agricu
 | `11_seasons_weather/` | 11 | `report.md`, `season_calendar.csv`: best months per waste, monsoon timing, how weather drives pickups (added on request) |
 | `10_software_foundation/operations_modules.md` | 10+ | Weather, transport (vehicle, driver, GPS, hand-over counts, trip reports), logs, payments and task deadlines |
 | `12_current_system_gaps/` | 12 | `report.md` (how the chain works today in South & North India, 19 limitations, software answers), `limitations_matrix.csv`, `scale_north_design.md` (multi-region design, Haryana plan) |
-| `13_month_plan/` | 13 | **One-month plan (13 Oct – 12 Nov)**: `month_plan.md` (connected field + software steps, tomorrow's checklist, targets, budget), `software_build_plan.md` (dependency map + daily build), `first_farm_visit_protocol.md` + `farm_visit_form.csv`, `field_itinerary.md`, `call_scripts.md`, `transport_setup.md`, `next_focus_after_sheaths.md`, `funding_pack/` |
+| `13_month_plan/` | 13 | **One-month plan (13 Oct – 12 Nov)**: `month_plan.md` (connected field + software steps, tomorrow's checklist, targets, budget), `software_build_plan.md` (dependency map + daily build), `first_farm_visit_protocol.md` + `farm_visit_form.csv`, `field_itinerary.md`, `call_scripts.md`, `transport_setup.md`, `next_focus_after_sheaths.md`, `funding_pack/`, **`Field_Data_Workbook.xlsx` + `database_schema/` (20-table database foundation)** |
 | `SOURCES.md` | all | 129 sources with URL, year, what they support, and whether to verify |
 
 ## How to read the numbers

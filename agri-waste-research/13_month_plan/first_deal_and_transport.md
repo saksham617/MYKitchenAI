@@ -77,4 +77,4 @@ Think of our network as **dots and lines**:
 ☐ Trial order agreed (WhatsApp "OK" received) · price ₹____ · quantity ____ · date 24 Oct
 ☐ 1–2 farmers agreed to supply · farmer price ₹____
 ☐ 2–3 vehicle contacts with rates · one confirmed for 24 Oct
-☐ Everything entered in the Sheet tonight (tabs: buyer_visits, farm_visits, trips + a new `transporters` tab)
+☐ Everything entered in the Field Data sheet tonight (tables: `buyer_specs`, `buyer_profiles`, `farm_visits`, `organisations` + `vehicles` for transporters, `tasks`)
