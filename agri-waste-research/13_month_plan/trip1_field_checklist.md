@@ -137,6 +137,8 @@
 ☐ 29. Delivery timings/days they prefer? Unloading help? → ____________
 ☐ 30. Their biggest problem with sheath supply today? → ____________________ *(write their exact words)*
 ☐ 31. Can we come back with the first delivery on **Sat 24 Oct**? → ____________
+☐ 32. **Trial order** (see `first_deal_and_transport.md` §2): price good ₹____ / small ₹____ · quantity ____ · delivery Sat 24 Oct __:__ · counting at the gate · rejects returned to us · payment on delivery (UPI/cash) → ☐ agreed ☐ WhatsApp "OK" requested
+☐ 33. **Who transports their sheaths now?** Driver/vehicle contact → ____________
 
 **Observe (no questions needed)**
 ☐ Storage condition of sheaths (covered/open, dry/damp) → ____________
@@ -198,6 +200,8 @@
 **G. Other waste and neighbours**
 ☐ 29. Coconut husk/fronds or other waste they burn? Roughly how much? → ____________
 ☐ 30. Neighbours with areca who might join (names/count)? → ____________
+☐ 30a. Anyone in the village with a **Tata Ace / pickup / tractor for hire**? Name/phone/rate → ____________
+☐ 30b. *(Only if the unit agreed a trial order and this farm is a good fit)* **Supply for 24 Oct:** farmer price good ₹____ / small ₹____ · approx. sheaths available ____ · keep dry until pickup · bundle in 50s → ☐ agreed · UPI ID ____________
 
 **H. Quick sheath count** (5 minutes; this gives us early data)
 ☐ 31. Pick **10 palms in a row**. Count the fallen sheaths under them: **fresh** (light brown, bendable) ____ · **old** (dark, brittle) ____
@@ -233,6 +237,7 @@ Score each farm 0–2 on each item (0 = no, 1 = partly, 2 = yes):
 | GUB-05 | | | | | | | |
 
 ☐ Chosen Farm 1: ______ date/time ______ ☐ Chosen Farm 2: ______ date/time ______
+☐ **Deal status:** trial order ☐ yes ☐ no · supply farmer(s) ______ · vehicle for 24 Oct ______ (rate ₹____) · Porter backup price ₹____
 ☐ Return departure time: ____ · Arrival home: ____ · km driven: ____ · Total spent: ₹____ (fuel ₹__ car ₹__ food ₹__ other ₹__)
 
 ---

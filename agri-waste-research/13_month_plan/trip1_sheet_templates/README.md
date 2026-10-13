@@ -13,3 +13,4 @@ Make one Google Sheet called **"Field data"**. Create one tab per CSV file here 
 | `trips` | Costs, times, decisions per trip |
 
 Use the same place codes everywhere: `KVK-HIR`, `UNIT-01`, `GUB-01`…
+| `transporters` | Vehicle owners/drivers met: type, rate, availability (see `../first_deal_and_transport.md`) |
