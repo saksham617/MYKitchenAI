@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -9,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -141,29 +141,6 @@ export default function LoginScreen() {
   );
 }
 
-function PrimaryButton({
-  label,
-  onPress,
-  isBusy,
-}: {
-  label: string;
-  onPress: () => void;
-  isBusy: boolean;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={isBusy}
-      style={({ pressed }) => [styles.button, (pressed || isBusy) && styles.pressed]}>
-      {isBusy ? (
-        <ActivityIndicator color="#ffffff" />
-      ) : (
-        <ThemedText style={styles.buttonLabel}>{label}</ThemedText>
-      )}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -202,16 +179,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     letterSpacing: 8,
     textAlign: 'center',
-  },
-  button: {
-    backgroundColor: '#208AEF',
-    paddingVertical: Spacing.three,
-    borderRadius: Spacing.three,
-    alignItems: 'center',
-  },
-  buttonLabel: {
-    color: '#ffffff',
-    fontWeight: 700,
   },
   pressed: {
     opacity: 0.7,

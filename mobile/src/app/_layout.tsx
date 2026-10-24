@@ -1,16 +1,24 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { StyleSheet, useColorScheme } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { PrimaryButton } from '@/components/primary-button';
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { HouseholdProvider, useHousehold } from '@/lib/household';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootNavigator />
+      <HouseholdProvider>
+        <RootNavigator />
+      </HouseholdProvider>
     </AuthProvider>
   );
 }
@@ -18,21 +26,63 @@ export default function RootLayout() {
 function RootNavigator() {
   const colorScheme = useColorScheme();
   const { session, isLoading } = useAuth();
+  const { household, status, refresh } = useHousehold();
+
+  const isLoggedIn = !!session;
+  const hasHousehold = !!household;
+  // Wait for the saved login check and the household lookup, so nobody sees
+  // the wrong screen flash before the right one.
+  const isReady = !isLoading && (!isLoggedIn || status === 'ready');
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AnimatedSplashOverlay />
-      {/* Wait for the saved login check, so a logged-in user never sees the login screen flash. */}
-      {!isLoading && (
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Protected guard={!!session}>
-            <Stack.Screen name="(app)" />
-          </Stack.Protected>
-          <Stack.Protected guard={!session}>
-            <Stack.Screen name="login" />
-          </Stack.Protected>
-        </Stack>
+      {isLoggedIn && status === 'error' ? (
+        <LoadError onRetry={refresh} />
+      ) : (
+        isReady && (
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Protected guard={isLoggedIn && hasHousehold}>
+              <Stack.Screen name="(app)" />
+            </Stack.Protected>
+            <Stack.Protected guard={isLoggedIn && !hasHousehold}>
+              <Stack.Screen name="setup" />
+            </Stack.Protected>
+            <Stack.Protected guard={!isLoggedIn}>
+              <Stack.Screen name="login" />
+            </Stack.Protected>
+          </Stack>
+        )
       )}
     </ThemeProvider>
   );
 }
+
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <ThemedView style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <ThemedText type="subtitle">Couldn&apos;t load your household</ThemedText>
+        <ThemedText themeColor="textSecondary">
+          Check your internet connection and try again.
+        </ThemedText>
+        <PrimaryButton label="Try again" onPress={onRetry} />
+      </SafeAreaView>
+    </ThemedView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  safeArea: {
+    flex: 1,
+    maxWidth: MaxContentWidth,
+    paddingHorizontal: Spacing.four,
+    justifyContent: 'center',
+    gap: Spacing.three,
+  },
+});

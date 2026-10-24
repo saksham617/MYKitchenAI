@@ -5,20 +5,23 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
+import { useHousehold } from '@/lib/household';
 import { supabase } from '@/lib/supabase';
 
-// Placeholder Home: proves the login is remembered. Onboarding replaces this in later Phase 5 steps.
+// Placeholder Home: proves login and household are wired up. Later Phase 5 steps replace this.
 export default function HomeScreen() {
   const { session } = useAuth();
+  const { household, isAdmin } = useHousehold();
   const phone = session?.user.phone;
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="subtitle">You&apos;re logged in</ThemedText>
+        <ThemedText type="subtitle">{household?.name ?? 'Your household'}</ThemedText>
         <ThemedText themeColor="textSecondary">
-          {phone ? `Phone: +${phone}` : 'Phone number not available'}
+          {phone ? `Logged in as +${phone}` : 'Phone number not available'}
         </ThemedText>
+        {isAdmin && <ThemedText themeColor="textSecondary">You&apos;re this household&apos;s admin.</ThemedText>}
         <Pressable
           onPress={() => supabase.auth.signOut()}
           style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
