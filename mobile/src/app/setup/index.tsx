@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,8 +9,6 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { supabase } from '@/lib/supabase';
 
 export default function CreateOrJoinScreen() {
-  const [showJoinNote, setShowJoinNote] = useState(false);
-
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -24,11 +21,8 @@ export default function CreateOrJoinScreen() {
         <PrimaryButton
           label="Join with an invite code"
           color="#6E56CF"
-          onPress={() => setShowJoinNote(true)}
+          onPress={() => router.push('/setup/join')}
         />
-        {showJoinNote && (
-          <ThemedText themeColor="textSecondary">Joining with a code is coming soon.</ThemedText>
-        )}
 
         <Pressable
           onPress={() => supabase.auth.signOut()}
