@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { supabase } from '@/lib/supabase';
 const CODE_LENGTH = 6;
 
 export default function JoinHouseholdScreen() {
+  const router = useRouter();
   const theme = useTheme();
   const { refresh } = useHousehold();
   const [code, setCode] = useState('');

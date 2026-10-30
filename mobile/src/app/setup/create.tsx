@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { supabase } from '@/lib/supabase';
 const MAX_NAME_LENGTH = 60;
 
 export default function CreateHouseholdScreen() {
+  const router = useRouter();
   const theme = useTheme();
   const { refresh } = useHousehold();
   const [name, setName] = useState('');
