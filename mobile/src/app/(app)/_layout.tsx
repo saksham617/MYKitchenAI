@@ -1,5 +1,16 @@
-import AppTabs from '@/components/app-tabs';
+import { Stack } from 'expo-router';
 
+// The member's side of the app: the tabs (Home, Explore) at the bottom of the
+// stack, and full screens like "Cook & meal times" pushed on top of them with
+// a back button.
 export default function AppLayout() {
-  return <AppTabs />;
+  return (
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="cook-times"
+        options={{ title: 'Cook & meal times', headerBackTitle: 'Home' }}
+      />
+    </Stack>
+  );
 }

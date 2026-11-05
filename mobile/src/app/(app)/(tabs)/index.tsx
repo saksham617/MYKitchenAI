@@ -1,7 +1,9 @@
+import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { InviteCodeCard } from '@/components/invite-code-card';
+import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
@@ -11,6 +13,7 @@ import { supabase } from '@/lib/supabase';
 
 // Placeholder Home: proves login and household are wired up. Later Phase 5 steps replace this.
 export default function HomeScreen() {
+  const router = useRouter();
   const { session } = useAuth();
   const { household, isAdmin } = useHousehold();
   const phone = session?.user.phone;
@@ -29,10 +32,13 @@ export default function HomeScreen() {
           )}
 
           {householdId && <InviteCodeCard householdId={householdId} type="member" isAdmin={isAdmin} />}
-          {/* Cook assignment is admin-only (#055), so only the admin sees the cook code. */}
-          {householdId && isAdmin && (
-            <InviteCodeCard householdId={householdId} type="cook" isAdmin={isAdmin} />
-          )}
+          {/* Everyone can see the cook and meal times; only the admin can change
+              them, and only the admin sees the cook code there (#055, #075). */}
+          <PrimaryButton
+            label="Cook & meal times"
+            color="#6E56CF"
+            onPress={() => router.push('/cook-times')}
+          />
 
           <Pressable
             onPress={() => supabase.auth.signOut()}

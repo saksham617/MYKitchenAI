@@ -11,15 +11,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 import { useHousehold } from '@/lib/household';
 import { supabase } from '@/lib/supabase';
-
-// "08:00:00" -> "8:00 AM"
-function formatTime(value: string) {
-  const [hourText, minuteText] = value.split(':');
-  const hour = Number(hourText);
-  const suffix = hour < 12 ? 'AM' : 'PM';
-  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${hour12}:${minuteText} ${suffix}`;
-}
+import { formatTime } from '@/lib/times';
 
 // The cook's Home (#030): which households they cook for, and when they're
 // expected. "Today's dish" and the shopping list come once that data exists
