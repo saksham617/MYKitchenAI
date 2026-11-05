@@ -15,9 +15,32 @@ export type Household = {
   name: string | null;
 };
 
+// One login is either a household member or a cook, never both (#072).
+// 'none' = logged in, but hasn't created or joined anything yet.
+export type Role = 'member' | 'cook' | 'none';
+
+export type Cook = {
+  id: string;
+  name: string | null;
+};
+
+// What a cook may know about a household they currently cook for: only these
+// three things, via my_cook_households() (see the standing RLS rule in CLAUDE.md).
+export type CookHousehold = {
+  household_id: string;
+  household_name: string | null;
+  // Postgres times as text, e.g. "08:00:00". Empty = not set yet.
+  arrival_times: string[];
+};
+
 type HouseholdState = {
+  role: Role;
+  // Member only.
   household: Household | null;
   isAdmin: boolean;
+  // Cook only.
+  cook: Cook | null;
+  cookHouseholds: CookHousehold[];
   // 'error' means we couldn't check (e.g. offline). We must not treat that as
   // "no household", or someone who has one would be sent to the create screen.
   status: 'loading' | 'ready' | 'error';
@@ -28,34 +51,86 @@ type Loaded = {
   // Which login this result belongs to, so a previous login's answer is never
   // shown for a new one.
   userId: string;
+  role: Role;
   household: Household | null;
   isAdmin: boolean;
+  cook: Cook | null;
+  cookHouseholds: CookHousehold[];
   status: 'ready' | 'error';
 };
 
 const HouseholdContext = createContext<HouseholdState>({
+  role: 'none',
   household: null,
   isAdmin: false,
+  cook: null,
+  cookHouseholds: [],
   status: 'loading',
   refresh: async () => {},
 });
 
-// Looks up the caller's own person row, with its household joined in.
-async function loadHousehold(userId: string): Promise<Loaded> {
-  const { data, error } = await supabase
-    .from('person')
-    .select('is_admin, household:household_id (id, name)')
-    .eq('user_id', userId)
-    .maybeSingle();
-  if (error) {
-    return { userId, household: null, isAdmin: false, status: 'error' };
-  }
+function failed(userId: string): Loaded {
   return {
     userId,
-    // Without generated database types, supabase-js can't tell this join is
-    // one household (person -> household is many-to-one), so it guesses a list.
-    household: (data?.household as unknown as Household | null) ?? null,
-    isAdmin: data?.is_admin ?? false,
+    role: 'none',
+    household: null,
+    isAdmin: false,
+    cook: null,
+    cookHouseholds: [],
+    status: 'error',
+  };
+}
+
+// Works out who this login is: looks for their person row (member) and their
+// cook row at the same time, then loads what that role needs.
+async function loadAccount(userId: string): Promise<Loaded> {
+  const [personResult, cookResult] = await Promise.all([
+    supabase
+      .from('person')
+      .select('is_admin, household:household_id (id, name)')
+      .eq('user_id', userId)
+      .maybeSingle(),
+    supabase.from('cook').select('id, name').eq('user_id', userId).maybeSingle(),
+  ]);
+  if (personResult.error || cookResult.error) return failed(userId);
+
+  const person = personResult.data;
+  if (person) {
+    return {
+      userId,
+      role: 'member',
+      // Without generated database types, supabase-js can't tell this join is
+      // one household (person -> household is many-to-one), so it guesses a list.
+      household: (person.household as unknown as Household | null) ?? null,
+      isAdmin: person.is_admin ?? false,
+      cook: null,
+      cookHouseholds: [],
+      status: 'ready',
+    };
+  }
+
+  const cook = cookResult.data as Cook | null;
+  if (cook) {
+    const { data, error } = await supabase.rpc('my_cook_households');
+    if (error) return failed(userId);
+    return {
+      userId,
+      role: 'cook',
+      household: null,
+      isAdmin: false,
+      cook,
+      cookHouseholds: (data as CookHousehold[] | null) ?? [],
+      status: 'ready',
+    };
+  }
+
+  return {
+    userId,
+    role: 'none',
+    household: null,
+    isAdmin: false,
+    cook: null,
+    cookHouseholds: [],
     status: 'ready',
   };
 }
@@ -69,7 +144,7 @@ export function HouseholdProvider({ children }: PropsWithChildren) {
     if (!userId) return;
     // Ignore a slow answer that arrives after the login has already changed.
     let isStale = false;
-    loadHousehold(userId).then((result) => {
+    loadAccount(userId).then((result) => {
       if (!isStale) setLoaded(result);
     });
     return () => {
@@ -78,13 +153,16 @@ export function HouseholdProvider({ children }: PropsWithChildren) {
   }, [userId]);
 
   const refresh = useCallback(async () => {
-    if (userId) setLoaded(await loadHousehold(userId));
+    if (userId) setLoaded(await loadAccount(userId));
   }, [userId]);
 
   const current = loaded && loaded.userId === userId ? loaded : null;
   const value: HouseholdState = {
+    role: current?.role ?? 'none',
     household: current?.household ?? null,
     isAdmin: current?.isAdmin ?? false,
+    cook: current?.cook ?? null,
+    cookHouseholds: current?.cookHouseholds ?? [],
     // Logged out: there's nothing to load, so nothing to wait for.
     status: !userId ? 'ready' : (current?.status ?? 'loading'),
     refresh,

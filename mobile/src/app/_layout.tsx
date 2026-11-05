@@ -26,10 +26,9 @@ export default function RootLayout() {
 function RootNavigator() {
   const colorScheme = useColorScheme();
   const { session, isLoading } = useAuth();
-  const { household, status, refresh } = useHousehold();
+  const { role, status, refresh } = useHousehold();
 
   const isLoggedIn = !!session;
-  const hasHousehold = !!household;
   // Wait for the saved login check and the household lookup, so nobody sees
   // the wrong screen flash before the right one.
   const isReady = !isLoading && (!isLoggedIn || status === 'ready');
@@ -42,10 +41,14 @@ function RootNavigator() {
       ) : (
         isReady && (
           <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Protected guard={isLoggedIn && hasHousehold}>
+            {/* One login is a member, a cook, or (not set up yet) neither (#072). */}
+            <Stack.Protected guard={isLoggedIn && role === 'member'}>
               <Stack.Screen name="(app)" />
             </Stack.Protected>
-            <Stack.Protected guard={isLoggedIn && !hasHousehold}>
+            <Stack.Protected guard={isLoggedIn && role === 'cook'}>
+              <Stack.Screen name="cook" />
+            </Stack.Protected>
+            <Stack.Protected guard={isLoggedIn && role === 'none'}>
               <Stack.Screen name="setup" />
             </Stack.Protected>
             <Stack.Protected guard={!isLoggedIn}>
@@ -62,7 +65,7 @@ function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="subtitle">Couldn&apos;t load your household</ThemedText>
+        <ThemedText type="subtitle">Couldn&apos;t load your account</ThemedText>
         <ThemedText themeColor="textSecondary">
           Check your internet connection and try again.
         </ThemedText>
