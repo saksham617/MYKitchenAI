@@ -8,6 +8,7 @@ import {
 } from 'react';
 
 import { useAuth } from '@/lib/auth';
+import type { OnboardingStep } from '@/lib/onboarding';
 import { supabase } from '@/lib/supabase';
 
 export type Household = {
@@ -38,6 +39,9 @@ type HouseholdState = {
   // Member only.
   household: Household | null;
   isAdmin: boolean;
+  // The last onboarding screen this member finished (null = not started).
+  // lib/onboarding.ts works out what comes next.
+  onboardingStep: OnboardingStep | null;
   // Cook only.
   cook: Cook | null;
   cookHouseholds: CookHousehold[];
@@ -54,6 +58,7 @@ type Loaded = {
   role: Role;
   household: Household | null;
   isAdmin: boolean;
+  onboardingStep: OnboardingStep | null;
   cook: Cook | null;
   cookHouseholds: CookHousehold[];
   status: 'ready' | 'error';
@@ -63,6 +68,7 @@ const HouseholdContext = createContext<HouseholdState>({
   role: 'none',
   household: null,
   isAdmin: false,
+  onboardingStep: null,
   cook: null,
   cookHouseholds: [],
   status: 'loading',
@@ -75,6 +81,7 @@ function failed(userId: string): Loaded {
     role: 'none',
     household: null,
     isAdmin: false,
+    onboardingStep: null,
     cook: null,
     cookHouseholds: [],
     status: 'error',
@@ -87,7 +94,7 @@ async function loadAccount(userId: string): Promise<Loaded> {
   const [personResult, cookResult] = await Promise.all([
     supabase
       .from('person')
-      .select('is_admin, household:household_id (id, name)')
+      .select('is_admin, onboarding_step, household:household_id (id, name)')
       .eq('user_id', userId)
       .maybeSingle(),
     supabase.from('cook').select('id, name').eq('user_id', userId).maybeSingle(),
@@ -103,6 +110,7 @@ async function loadAccount(userId: string): Promise<Loaded> {
       // one household (person -> household is many-to-one), so it guesses a list.
       household: (person.household as unknown as Household | null) ?? null,
       isAdmin: person.is_admin ?? false,
+      onboardingStep: (person.onboarding_step as OnboardingStep | null) ?? null,
       cook: null,
       cookHouseholds: [],
       status: 'ready',
@@ -118,6 +126,7 @@ async function loadAccount(userId: string): Promise<Loaded> {
       role: 'cook',
       household: null,
       isAdmin: false,
+      onboardingStep: null,
       cook,
       cookHouseholds: (data as CookHousehold[] | null) ?? [],
       status: 'ready',
@@ -129,6 +138,7 @@ async function loadAccount(userId: string): Promise<Loaded> {
     role: 'none',
     household: null,
     isAdmin: false,
+    onboardingStep: null,
     cook: null,
     cookHouseholds: [],
     status: 'ready',
@@ -161,6 +171,7 @@ export function HouseholdProvider({ children }: PropsWithChildren) {
     role: current?.role ?? 'none',
     household: current?.household ?? null,
     isAdmin: current?.isAdmin ?? false,
+    onboardingStep: current?.onboardingStep ?? null,
     cook: current?.cook ?? null,
     cookHouseholds: current?.cookHouseholds ?? [],
     // Logged out: there's nothing to load, so nothing to wait for.

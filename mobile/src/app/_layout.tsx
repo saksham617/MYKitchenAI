@@ -10,6 +10,7 @@ import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { HouseholdProvider, useHousehold } from '@/lib/household';
+import { nextStep } from '@/lib/onboarding';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -26,9 +27,12 @@ export default function RootLayout() {
 function RootNavigator() {
   const colorScheme = useColorScheme();
   const { session, isLoading } = useAuth();
-  const { role, status, refresh } = useHousehold();
+  const { role, status, refresh, isAdmin, onboardingStep } = useHousehold();
 
   const isLoggedIn = !!session;
+  // A member who hasn't finished their onboarding screens goes there, not
+  // Home, and resumes at the next unfinished screen.
+  const isOnboarded = nextStep(onboardingStep, isAdmin) === null;
   // Wait for the saved login check and the household lookup, so nobody sees
   // the wrong screen flash before the right one.
   const isReady = !isLoading && (!isLoggedIn || status === 'ready');
@@ -41,9 +45,13 @@ function RootNavigator() {
       ) : (
         isReady && (
           <Stack screenOptions={{ headerShown: false }}>
-            {/* One login is a member, a cook, or (not set up yet) neither (#072). */}
-            <Stack.Protected guard={isLoggedIn && role === 'member'}>
+            {/* One login is a member, a cook, or (not set up yet) neither (#072).
+                Cooks never see onboarding (#030). */}
+            <Stack.Protected guard={isLoggedIn && role === 'member' && isOnboarded}>
               <Stack.Screen name="(app)" />
+            </Stack.Protected>
+            <Stack.Protected guard={isLoggedIn && role === 'member' && !isOnboarded}>
+              <Stack.Screen name="onboarding" />
             </Stack.Protected>
             <Stack.Protected guard={isLoggedIn && role === 'cook'}>
               <Stack.Screen name="cook" />
