@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useImperativeHandle, useState, type Ref } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { RemoveButton } from '@/components/arrival-times-editor';
@@ -44,6 +44,13 @@ export async function loadMealTimes(householdId: string) {
 
 type Row = MealTime & { key: number };
 
+// Lets a parent screen save the editor with its own button (onboarding's
+// Next). `save` returns true if it worked; errors show inside the editor.
+export type MealTimesEditorHandle = {
+  save: () => Promise<boolean>;
+  isEmpty: () => boolean;
+};
+
 // Gives each on-screen row its own id, so typing in one row never jumps to
 // another when rows are removed. Not saved anywhere.
 let lastRowKey = 0;
@@ -63,12 +70,16 @@ export function MealTimesEditor({
   canEdit,
   onSaved,
   saveLabel = 'Save meal times',
+  showSaveButton = true,
+  ref,
 }: {
   householdId: string;
   initialMealTimes: MealTime[];
   canEdit: boolean;
   onSaved?: (mealTimes: MealTime[]) => void;
   saveLabel?: string;
+  showSaveButton?: boolean;
+  ref?: Ref<MealTimesEditorHandle>;
 }) {
   const theme = useTheme();
   const isShowingSuggestions = canEdit && initialMealTimes.length === 0;
@@ -92,7 +103,7 @@ export function MealTimesEditor({
     edit([...rows, ...withKeys([{ label: '', target_time: '12:00:00' }])]);
   }
 
-  async function save() {
+  async function save(): Promise<boolean> {
     setIsSaving(true);
     const { error } = await supabase.rpc('set_household_meal_times', {
       meal_times: rows.map(({ id, label, target_time }) => ({ id, label, target_time })),
@@ -100,7 +111,7 @@ export function MealTimesEditor({
     if (error) {
       setIsSaving(false);
       setMessage({ text: error.message, isError: true });
-      return;
+      return false;
     }
     // Re-read so new rows get their database ids (needed for the next save).
     const { data } = await loadMealTimes(householdId);
@@ -110,7 +121,10 @@ export function MealTimesEditor({
     setHasSaved(true);
     setMessage({ text: 'Saved', isError: false });
     onSaved?.(saved);
+    return true;
   }
+
+  useImperativeHandle(ref, () => ({ save, isEmpty: () => rows.length === 0 }));
 
   if (!canEdit) {
     return rows.length === 0 ? (
@@ -133,7 +147,8 @@ export function MealTimesEditor({
     <View style={styles.list}>
       {isShowingSuggestions && !hasSaved && (
         <ThemedText themeColor="textSecondary">
-          Suggested times — change anything you like, then tap Save.
+          Suggested times — change anything you like
+          {showSaveButton ? ', then tap Save.' : '.'}
         </ThemedText>
       )}
       {rows.length === 0 && (
@@ -163,8 +178,8 @@ export function MealTimesEditor({
           <ThemedText type="linkPrimary">+ Add meal</ThemedText>
         </Pressable>
       )}
-      <PrimaryButton label={saveLabel} onPress={save} isBusy={isSaving} />
-      {message && (
+      {showSaveButton && <PrimaryButton label={saveLabel} onPress={save} isBusy={isSaving} />}
+      {message && (showSaveButton || message.isError) && (
         <ThemedText style={message.isError ? styles.error : styles.success}>{message.text}</ThemedText>
       )}
     </View>

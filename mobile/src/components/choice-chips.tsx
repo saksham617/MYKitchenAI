@@ -21,8 +21,10 @@ export function ChoiceChips({
   disabled?: boolean;
 }) {
   const theme = useTheme();
+  // Options with an explanation line are easier to read as a full-width list.
+  const isList = options.some((o) => o.description);
   return (
-    <View style={styles.wrap}>
+    <View style={isList ? styles.list : styles.wrap}>
       {options.map((o) => {
         const isOn = selected.includes(o.value);
         return (
@@ -33,13 +35,21 @@ export function ChoiceChips({
             accessibilityRole="button"
             accessibilityState={{ selected: isOn }}
             style={({ pressed }) => [
-              styles.chip,
+              isList ? styles.row : styles.chip,
               { backgroundColor: isOn ? SELECTED : theme.backgroundElement },
               pressed && styles.pressed,
             ]}>
             <ThemedText style={isOn ? styles.labelOn : undefined}>
               {isOn ? `✓ ${o.label}` : o.label}
             </ThemedText>
+            {o.description && (
+              <ThemedText
+                type="small"
+                themeColor={isOn ? undefined : 'textSecondary'}
+                style={isOn ? styles.descriptionOn : undefined}>
+                {o.description}
+              </ThemedText>
+            )}
           </Pressable>
         );
       })}
@@ -58,9 +68,21 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     borderRadius: 999,
   },
+  list: {
+    gap: Spacing.two,
+  },
+  row: {
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    borderRadius: 12,
+    gap: 2,
+  },
   labelOn: {
     color: '#ffffff',
     fontWeight: 600,
+  },
+  descriptionOn: {
+    color: '#ffffff',
   },
   pressed: {
     opacity: 0.7,

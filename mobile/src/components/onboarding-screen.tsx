@@ -20,6 +20,10 @@ import { supabase } from '@/lib/supabase';
 // Where each onboarding screen lives. Screens not built yet are missing.
 export const STEP_ROUTES: Partial<Record<OnboardingStep, Href>> = {
   household_basics: '/onboarding/household-basics',
+  about_you: '/onboarding/about-you',
+  cook_meal_times: '/onboarding/cook-meal-times',
+  shopping: '/onboarding/shopping',
+  health_mode: '/onboarding/health-mode',
 };
 
 // Returns a function to call after a screen's answers are saved: it records
