@@ -26,6 +26,7 @@ const BUILT_STEPS: readonly OnboardingStep[] = [
   'cook_meal_times',
   'shopping',
   'health_mode',
+  'dishes',
 ];
 
 // Household-wide questions are for the admin only; everyone (including people

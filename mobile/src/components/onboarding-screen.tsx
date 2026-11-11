@@ -24,6 +24,7 @@ export const STEP_ROUTES: Partial<Record<OnboardingStep, Href>> = {
   cook_meal_times: '/onboarding/cook-meal-times',
   shopping: '/onboarding/shopping',
   health_mode: '/onboarding/health-mode',
+  dishes: '/onboarding/dishes',
 };
 
 // Returns a function to call after a screen's answers are saved: it records
