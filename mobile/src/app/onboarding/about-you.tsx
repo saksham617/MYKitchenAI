@@ -77,7 +77,7 @@ export default function AboutYouScreen() {
   async function save() {
     if (!userId) return;
     if (!diet) {
-      setError('Please choose the strictest food rule you follow.');
+      setError('Please choose the strictest rule you follow.');
       return;
     }
     if (!spice) {
@@ -121,7 +121,7 @@ export default function AboutYouScreen() {
       {status === 'ready' && (
         <>
           <QuestionLabel
-            label="What's the strictest food rule you follow?"
+            label="What's the strictest rule you follow?"
             hint="Pick one. Each choice includes everything less strict: Non-vegetarian still gets dal, sabzi and other veg dishes."
           />
           {/* One choice only: tapping another option switches to it. */}

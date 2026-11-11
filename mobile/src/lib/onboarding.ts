@@ -221,28 +221,27 @@ export const DIET_TYPES: Option[] = [
   {
     value: 'non_vegetarian',
     label: 'Non-vegetarian',
-    description: 'I eat everything: meat, fish, eggs and veg dishes',
+    description: 'You eat everything, including vegetarian dishes.',
   },
   {
     value: 'eggetarian',
     label: 'Eggetarian',
-    description: 'Veg dishes and eggs, but no meat or fish',
+    description: 'No meat, but eggs are fine — plus all vegetarian dishes.',
   },
   {
     value: 'vegetarian',
     label: 'Vegetarian',
-    description: 'No meat, fish or eggs. Milk, curd, paneer and ghee are fine',
+    description: 'No meat or eggs — includes vegan dishes too.',
   },
   {
     value: 'vegan',
     label: 'Vegan',
-    description: 'No meat, fish, eggs or dairy (no milk, curd, paneer or ghee)',
+    description: 'No animal products at all, including dairy.',
   },
   {
     value: 'jain',
     label: 'Jain',
-    description:
-      'Vegetarian, and no onion, garlic, root vegetables (potato, carrot, ginger…), eggs or honey',
+    description: 'Vegetarian, plus no onion, garlic, root vegetables, or eggs.',
   },
 ];
 
