@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet } from 'react-native';
 
-import { ArrivalTimesEditor } from '@/components/arrival-times-editor';
 import { InviteCodeCard } from '@/components/invite-code-card';
-import { MealTimesEditor } from '@/components/meal-times-editor';
+import { MealPlanEditor } from '@/components/meal-plan-editor';
 import { PrimaryButton } from '@/components/primary-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { loadCookAndMealTimes, shouldShowMealTimes, type Loaded } from '@/lib/cook-times';
+import { loadCookAndMealTimes, type Loaded } from '@/lib/cook-times';
 import { useHousehold } from '@/lib/household';
 
 // "Cook & meal times" (Phase 5 step 4.3). Every member can open it; only the
@@ -83,45 +82,35 @@ export default function CookTimesScreen() {
                 YOUR COOK
               </ThemedText>
               {data.cook ? (
-                <>
-                  <ThemedText style={styles.cookName}>{data.cook.name ?? 'Your cook'}</ThemedText>
-                  <ArrivalTimesEditor
-                    key={`arrivals-${version}`}
-                    initialTimes={data.cook.arrivalTimes}
-                    canEdit={isAdmin}
-                    // Update in place (no reload), so the "Saved" note stays visible
-                    // while the meal-times section appears or disappears.
-                    onSaved={(times) =>
-                      setData((d) => (d?.cook ? { ...d, cook: { ...d.cook, arrivalTimes: times } } : d))
-                    }
-                  />
-                </>
+                <ThemedText style={styles.cookName}>{data.cook.name ?? 'Your cook'}</ThemedText>
               ) : (
                 <ThemedText themeColor="textSecondary">
                   {isAdmin
-                    ? 'No cook has joined yet. If you have one, share the cook code below. Until then, your meal times are used.'
-                    : 'No cook has joined yet. Your household uses the meal times below.'}
+                    ? 'No cook has joined yet. If you have one, share the cook code below. Until then, every meal is planned around your own times.'
+                    : 'No cook has joined yet. Every meal is planned around your household’s own times.'}
                 </ThemedText>
               )}
             </ThemedView>
 
-            {shouldShowMealTimes(data.cook) && (
-              <ThemedView style={cardStyle}>
-                <ThemedText type="smallBold" themeColor="textSecondary">
-                  MEAL TIMES
-                </ThemedText>
-                <ThemedText themeColor="textSecondary">
-                  When your household usually eats. MyKitchen plans each meal ahead of these times.
-                </ThemedText>
-                <MealTimesEditor
-                  key={`meals-${version}`}
-                  householdId={householdId}
-                  initialMealTimes={data.mealTimes}
-                  canEdit={isAdmin}
-                  onSaved={(mealTimes) => setData((d) => d && { ...d, mealTimes })}
-                />
-              </ThemedView>
-            )}
+            <ThemedView style={cardStyle}>
+              <ThemedText type="smallBold" themeColor="textSecondary">
+                MEALS
+              </ThemedText>
+              <ThemedText themeColor="textSecondary">
+                {data.cook
+                  ? 'When your household eats, and which meals your cook comes for. MyKitchen plans each meal backwards from the cook’s arrival, or from your own time when the cook doesn’t come.'
+                  : 'When your household usually eats. MyKitchen plans each meal backwards from these times.'}
+              </ThemedText>
+              <MealPlanEditor
+                key={`meals-${version}`}
+                initialMealTimes={data.mealTimes}
+                cook={data.cook}
+                canEdit={isAdmin}
+                onSaved={({ mealTimes, arrivals }) =>
+                  setData((d) => d && { mealTimes, cook: d.cook && { ...d.cook, arrivals } })
+                }
+              />
+            </ThemedView>
 
             {/* Admin only (#055). Stays visible even with an active cook:
                 resetting it is the household's protection against an

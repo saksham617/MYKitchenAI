@@ -10,6 +10,8 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 import { useHousehold } from '@/lib/household';
+import { mealName } from '@/lib/meals';
+import { DIETARY_RESTRICTIONS } from '@/lib/onboarding';
 import { supabase } from '@/lib/supabase';
 import { formatTime } from '@/lib/times';
 
@@ -54,12 +56,24 @@ export default function CookHomeScreen() {
                 key={item.household_id}
                 style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
                 <ThemedText style={styles.householdName}>{item.household_name ?? 'Household'}</ThemedText>
-                {item.arrival_times.length > 0 ? (
-                  <ThemedText>Arrives {item.arrival_times.map(formatTime).join(' · ')}</ThemedText>
+                {item.arrivals.length > 0 ? (
+                  <ThemedText>
+                    {item.arrivals
+                      .map((a) => `${mealName(a.meal_label)} ${formatTime(a.arrival_time)}`)
+                      .join(' · ')}
+                  </ThemedText>
                 ) : (
                   <ThemedText themeColor="textSecondary">
                     Arrival times not set yet — the household will add them.
                   </ThemedText>
+                )}
+                {/* #077: the cook can't follow a rule they don't know about,
+                    and MyKitchen never gives cooking instructions (#005). */}
+                {item.dietary_restrictions.length > 0 && (
+                  <ThemedView style={[styles.rules, { backgroundColor: theme.backgroundSelected }]}>
+                    <ThemedText type="smallBold">Food rules in this home</ThemedText>
+                    <ThemedText type="small">{restrictionText(item.dietary_restrictions)}</ThemedText>
+                  </ThemedView>
                 )}
               </ThemedView>
             ))
@@ -82,6 +96,13 @@ export default function CookHomeScreen() {
   );
 }
 
+// ['no_beef', 'eggless'] -> "No beef · Eggless kitchen"
+function restrictionText(codes: string[]) {
+  return codes
+    .map((code) => DIETARY_RESTRICTIONS.find((r) => r.value === code)?.label ?? code)
+    .join(' · ');
+}
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -101,6 +122,12 @@ const styles = StyleSheet.create({
   },
   householdName: {
     fontWeight: 700,
+  },
+  rules: {
+    marginTop: Spacing.two,
+    padding: Spacing.two,
+    borderRadius: Spacing.two,
+    gap: Spacing.half,
   },
   card: {
     padding: Spacing.three,

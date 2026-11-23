@@ -8,6 +8,7 @@ import {
 } from 'react';
 
 import { useAuth } from '@/lib/auth';
+import type { CookArrival } from '@/lib/meals';
 import type { OnboardingStep } from '@/lib/onboarding';
 import { supabase } from '@/lib/supabase';
 
@@ -26,12 +27,15 @@ export type Cook = {
 };
 
 // What a cook may know about a household they currently cook for: only these
-// three things, via my_cook_households() (see the standing RLS rule in CLAUDE.md).
+// four things, via my_cook_households() (see the standing RLS rule in
+// CLAUDE.md, and #077 for the dietary restrictions).
 export type CookHousehold = {
   household_id: string;
   household_name: string | null;
-  // Postgres times as text, e.g. "08:00:00". Empty = not set yet.
-  arrival_times: string[];
+  // One per meal the cook comes for, earliest first. Empty = not set yet.
+  arrivals: CookArrival[];
+  // Codes like 'no_beef' (#067). Empty = no restrictions.
+  dietary_restrictions: string[];
 };
 
 type HouseholdState = {
