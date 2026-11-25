@@ -186,7 +186,7 @@ export default function DishesScreen() {
         <>
           {healthFocus.length > 0 && (
             <ThemedText type="small" themeColor="textSecondary">
-              Health Mode is on, so dishes that suit it are shown first.
+              Health Mode is on, so dishes that suit it are shown first in each section.
             </ThemedText>
           )}
 

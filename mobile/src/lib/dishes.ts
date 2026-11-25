@@ -20,13 +20,17 @@ export type Dish = {
   photo_url: string | null;
 };
 
-// Course tag (#070): exactly one per dish. Same codes as the database check.
+// Course tag (#070, #089): exactly one per dish. Same codes as the database
+// check. This is also the order of the dish picker's sections.
+// "Standalone main" = a complete meal on its own (poha, dosa, biryani,
+// noodles, pasta); it says nothing about time of day (#089 vs meal_label).
 export const COURSES: Option[] = [
+  { value: 'standalone_main', label: 'Standalone main' },
   { value: 'dal', label: 'Dal / Lentil' },
   { value: 'sabzi', label: 'Sabzi / Vegetable' },
-  { value: 'rice', label: 'Rice' },
-  { value: 'roti', label: 'Roti / Bread' },
   { value: 'non_veg_curry', label: 'Non-veg curry' },
+  { value: 'roti', label: 'Roti / Bread' },
+  { value: 'rice', label: 'Rice' },
   { value: 'side', label: 'Raita / Side / Salad' },
 ];
 
@@ -34,7 +38,7 @@ const DISH_COLUMNS =
   'id, name, alternate_names, course_type, cuisine, diet_tier, jain_friendly, spice_level, ' +
   'health_tags, contains_beef, contains_pork, contains_egg, contains_onion_garlic, photo_url';
 
-// The whole catalog. Small enough (30 now, 150-300 later) to filter on the
+// The whole catalog. Small enough (~120 now, 150-300 later) to filter on the
 // phone. Returns null if it couldn't load.
 export async function loadDishes(): Promise<Dish[] | null> {
   const { data, error } = await supabase.from('recipe').select(DISH_COLUMNS).order('name');

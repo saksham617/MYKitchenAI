@@ -16,6 +16,7 @@ const COURSE_COLORS: Record<string, string> = {
   roti: '#9A3412',
   non_veg_curry: '#B91C1C',
   side: '#0E7490',
+  standalone_main: '#6D28D9',
 };
 
 function labelOf(options: { value: string; label: string }[], value: string) {

@@ -10,6 +10,7 @@ import {
   CUISINES,
   DIETARY_RESTRICTIONS,
   MIXED_CUISINE,
+  NON_REGIONAL_CUISINES,
   suggestedCuisine,
 } from '@/lib/onboarding';
 import { supabase } from '@/lib/supabase';
@@ -100,8 +101,11 @@ export default function HouseholdBasicsScreen() {
     setCuisineTouched(true);
     setCuisine((current) => {
       if (current.includes(value)) return current.filter((c) => c !== value);
-      // "Mixed" and the named styles don't go together.
-      if (value === MIXED_CUISINE) return [MIXED_CUISINE];
+      // "Mixed" doesn't go with the regional styles, but does go with
+      // Indo-Chinese / Italian-Continental (same rule as the database).
+      if (value === MIXED_CUISINE)
+        return [...current.filter((c) => NON_REGIONAL_CUISINES.includes(c)), MIXED_CUISINE];
+      if (NON_REGIONAL_CUISINES.includes(value)) return [...current, value];
       return [...current.filter((c) => c !== MIXED_CUISINE), value];
     });
   }

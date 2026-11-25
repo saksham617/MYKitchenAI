@@ -5,7 +5,7 @@ import { DishCard } from '@/components/dish-card';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { isExactMatch, matchesSearch, normaliseDishText, type Dish } from '@/lib/dishes';
+import { COURSES, isExactMatch, matchesSearch, normaliseDishText, type Dish } from '@/lib/dishes';
 
 const NAME_MAX = 80;
 
@@ -39,6 +39,16 @@ export function DishSearch({
 }) {
   const theme = useTheme();
   const results = useMemo(() => dishes.filter((d) => matchesSearch(d, query)), [dishes, query]);
+  // One section per course (in COURSES order), keeping the order the screen
+  // gave within each section. Empty sections are left out.
+  const sections = useMemo(
+    () =>
+      COURSES.map((c) => ({
+        ...c,
+        dishes: results.filter((d) => d.course_type === c.value),
+      })).filter((s) => s.dishes.length > 0),
+    [results],
+  );
   const typed = query.trim().replace(/\s+/g, ' ');
   const hasQuery = normaliseDishText(typed).length >= 2;
   const hiddenMatch = hasQuery ? hiddenDishes.find((d) => matchesSearch(d, typed)) : undefined;
@@ -86,18 +96,25 @@ export function DishSearch({
         </Pressable>
       )}
 
-      <View style={styles.grid}>
-        {results.map((d) => (
-          <DishCard
-            key={d.id}
-            dish={d}
-            isSelected={selectedIds.includes(d.id)}
-            isHealthPick={isHealthPick?.(d)}
-            onPress={() => onToggle(d.id)}
-            disabled={disabled}
-          />
-        ))}
-      </View>
+      {sections.map((section) => (
+        <View key={section.value} style={styles.section}>
+          <ThemedText type="smallBold" themeColor="textSecondary">
+            {section.label}
+          </ThemedText>
+          <View style={styles.grid}>
+            {section.dishes.map((d) => (
+              <DishCard
+                key={d.id}
+                dish={d}
+                isSelected={selectedIds.includes(d.id)}
+                isHealthPick={isHealthPick?.(d)}
+                onPress={() => onToggle(d.id)}
+                disabled={disabled}
+              />
+            ))}
+          </View>
+        </View>
+      ))}
     </View>
   );
 }
@@ -117,6 +134,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     gap: 2,
+  },
+  section: {
+    gap: Spacing.two,
   },
   grid: {
     flexDirection: 'row',

@@ -146,8 +146,12 @@ export function regionLabel(value: string | null) {
   return null;
 }
 
-// Cuisine style (#065): 8 named styles + the catch-all.
+// Cuisine style (#065, #088): 10 named styles + the catch-all.
 export const MIXED_CUISINE = 'mixed';
+// Not tied to a region (#088): never pre-ticked from the state, and "Mixed"
+// may be combined with these (Saksham, 2026-11-25) but not with the 8
+// regional styles. Same rule as the database check.
+export const NON_REGIONAL_CUISINES = ['indo_chinese', 'italian_continental'];
 export const CUISINES: Option[] = [
   { value: 'north_indian', label: 'North Indian' },
   { value: 'south_indian', label: 'South Indian' },
@@ -157,6 +161,8 @@ export const CUISINES: Option[] = [
   { value: 'maharashtrian', label: 'Maharashtrian' },
   { value: 'rajasthani', label: 'Rajasthani' },
   { value: 'hyderabadi_deccan', label: 'Hyderabadi/Deccan' },
+  { value: 'indo_chinese', label: 'Indo-Chinese' },
+  { value: 'italian_continental', label: 'Italian/Continental' },
   { value: MIXED_CUISINE, label: 'Mixed / no strong preference' },
 ];
 
