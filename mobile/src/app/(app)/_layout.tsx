@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-// The member's side of the app: the tabs (Home, Explore) at the bottom of the
+// The member's side of the app: the tabs (Home, Inventory) at the bottom of the
 // stack, and full screens like "Cook & meal times" pushed on top of them with
 // a back button.
 export default function AppLayout() {
