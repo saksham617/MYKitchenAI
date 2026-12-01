@@ -15,6 +15,8 @@ export default function AppLayout() {
         name="inventory-add"
         options={{ title: 'Add items', headerBackTitle: 'Inventory' }}
       />
+      {/* DEMO (branch demo-ml): photo scan, see lib/scan.ts */}
+      <Stack.Screen name="scan" options={{ title: 'Scan an item', headerBackTitle: 'Back' }} />
     </Stack>
   );
 }

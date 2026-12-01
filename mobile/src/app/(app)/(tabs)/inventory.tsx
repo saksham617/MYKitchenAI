@@ -206,6 +206,12 @@ export default function InventoryScreen() {
           {hasSpots && !isEditing && (
             <>
               <PrimaryButton label="+ Add items" onPress={() => router.push('/inventory-add')} />
+              {/* DEMO (branch demo-ml): image classifier, see lib/scan.ts */}
+              <PrimaryButton
+                label="📷 Scan an item"
+                color="#2E9E5B"
+                onPress={() => router.push('/scan')}
+              />
 
               {items.length === 0 ? (
                 <View style={card}>
