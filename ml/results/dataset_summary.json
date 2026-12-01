@@ -1,0 +1,87 @@
+{
+  "dropped_exact_copies": 406,
+  "dropped_near_copies": 4,
+  "unreadable": 0,
+  "per_class": {
+    "Tomato": {
+      "train": 63,
+      "val": 14,
+      "test": 13
+    },
+    "Onion": {
+      "train": 56,
+      "val": 12,
+      "test": 12
+    },
+    "Potato": {
+      "train": 52,
+      "val": 11,
+      "test": 11
+    },
+    "Garlic": {
+      "train": 61,
+      "val": 13,
+      "test": 13
+    },
+    "Ginger": {
+      "train": 46,
+      "val": 10,
+      "test": 9
+    },
+    "Lemon": {
+      "train": 53,
+      "val": 11,
+      "test": 12
+    },
+    "Capsicum": {
+      "train": 117,
+      "val": 25,
+      "test": 25
+    },
+    "Carrot": {
+      "train": 54,
+      "val": 12,
+      "test": 11
+    },
+    "Cauliflower": {
+      "train": 52,
+      "val": 11,
+      "test": 12
+    },
+    "Cabbage": {
+      "train": 57,
+      "val": 12,
+      "test": 13
+    },
+    "Green peas": {
+      "train": 64,
+      "val": 14,
+      "test": 14
+    },
+    "Brinjal (large)": {
+      "train": 55,
+      "val": 12,
+      "test": 11
+    },
+    "Green chilli": {
+      "train": 61,
+      "val": 13,
+      "test": 13
+    },
+    "Cucumber": {
+      "train": 60,
+      "val": 13,
+      "test": 13
+    },
+    "Spinach": {
+      "train": 63,
+      "val": 14,
+      "test": 13
+    }
+  },
+  "totals": {
+    "train": 914,
+    "val": 197,
+    "test": 195
+  }
+}

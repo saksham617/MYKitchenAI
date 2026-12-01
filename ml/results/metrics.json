@@ -1,0 +1,109 @@
+{
+  "test_accuracy": 0.9128205128205128,
+  "test_top3_accuracy": 0.9743589743589743,
+  "best_val_accuracy": 0.9137055837563451,
+  "test_images": 195,
+  "train_images": 914,
+  "val_images": 197,
+  "device": "mps",
+  "training_minutes": 1.1,
+  "parameters_total": 2243087,
+  "parameters_trained_in_finetune": 1700559,
+  "per_class": {
+    "Tomato": {
+      "precision": 0.867,
+      "recall": 1.0,
+      "f1-score": 0.929,
+      "support": 13.0
+    },
+    "Onion": {
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1-score": 0.957,
+      "support": 12.0
+    },
+    "Potato": {
+      "precision": 1.0,
+      "recall": 0.727,
+      "f1-score": 0.842,
+      "support": 11.0
+    },
+    "Garlic": {
+      "precision": 1.0,
+      "recall": 0.923,
+      "f1-score": 0.96,
+      "support": 13.0
+    },
+    "Ginger": {
+      "precision": 0.8,
+      "recall": 0.889,
+      "f1-score": 0.842,
+      "support": 9.0
+    },
+    "Lemon": {
+      "precision": 0.917,
+      "recall": 0.917,
+      "f1-score": 0.917,
+      "support": 12.0
+    },
+    "Capsicum": {
+      "precision": 0.957,
+      "recall": 0.88,
+      "f1-score": 0.917,
+      "support": 25.0
+    },
+    "Carrot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    },
+    "Cauliflower": {
+      "precision": 0.923,
+      "recall": 1.0,
+      "f1-score": 0.96,
+      "support": 12.0
+    },
+    "Cabbage": {
+      "precision": 1.0,
+      "recall": 0.923,
+      "f1-score": 0.96,
+      "support": 13.0
+    },
+    "Green peas": {
+      "precision": 0.933,
+      "recall": 1.0,
+      "f1-score": 0.966,
+      "support": 14.0
+    },
+    "Brinjal (large)": {
+      "precision": 0.75,
+      "recall": 0.818,
+      "f1-score": 0.783,
+      "support": 11.0
+    },
+    "Green chilli": {
+      "precision": 0.722,
+      "recall": 1.0,
+      "f1-score": 0.839,
+      "support": 13.0
+    },
+    "Cucumber": {
+      "precision": 0.909,
+      "recall": 0.769,
+      "f1-score": 0.833,
+      "support": 13.0
+    },
+    "Spinach": {
+      "precision": 1.0,
+      "recall": 0.923,
+      "f1-score": 0.96,
+      "support": 13.0
+    }
+  },
+  "macro_avg": {
+    "precision": 0.919,
+    "recall": 0.912,
+    "f1-score": 0.911
+  }
+}

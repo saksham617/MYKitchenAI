@@ -1,0 +1,23 @@
+                 precision    recall  f1-score   support
+
+         Tomato      0.867     1.000     0.929        13
+          Onion      1.000     0.917     0.957        12
+         Potato      1.000     0.727     0.842        11
+         Garlic      1.000     0.923     0.960        13
+         Ginger      0.800     0.889     0.842         9
+          Lemon      0.917     0.917     0.917        12
+       Capsicum      0.957     0.880     0.917        25
+         Carrot      1.000     1.000     1.000        11
+    Cauliflower      0.923     1.000     0.960        12
+        Cabbage      1.000     0.923     0.960        13
+     Green peas      0.933     1.000     0.966        14
+Brinjal (large)      0.750     0.818     0.783        11
+   Green chilli      0.722     1.000     0.839        13
+       Cucumber      0.909     0.769     0.833        13
+        Spinach      1.000     0.923     0.960        13
+
+       accuracy                          0.913       195
+      macro avg      0.919     0.912     0.911       195
+   weighted avg      0.923     0.913     0.913       195
+
+top-3 accuracy 0.974
