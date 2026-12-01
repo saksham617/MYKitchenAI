@@ -4,6 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { InviteCodeCard } from '@/components/invite-code-card';
 import { PrimaryButton } from '@/components/primary-button';
+import { RecommendedDishes } from '@/components/recommended-dishes';
+import { TodaysPlan } from '@/components/todays-plan';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
@@ -29,6 +31,15 @@ export default function HomeScreen() {
           </ThemedText>
           {isAdmin && (
             <ThemedText themeColor="textSecondary">You&apos;re this household&apos;s admin.</ThemedText>
+          )}
+
+          {/* DEMO prototypes (2026-11-26): Today's plan = Phases 8/10 (lib/meal-plan.ts),
+              Recommended for you = Phase 8 (lib/recommend.ts). In-memory only. */}
+          {householdId && session?.user.id && (
+            <TodaysPlan userId={session.user.id} householdId={householdId} />
+          )}
+          {householdId && session?.user.id && (
+            <RecommendedDishes userId={session.user.id} householdId={householdId} />
           )}
 
           {householdId && <InviteCodeCard householdId={householdId} type="member" isAdmin={isAdmin} />}
@@ -63,7 +74,6 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    justifyContent: 'center',
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
     paddingBottom: BottomTabInset + Spacing.three,
