@@ -11,6 +11,10 @@ export default function AppLayout() {
         name="cook-times"
         options={{ title: 'Cook & meal times', headerBackTitle: 'Home' }}
       />
+      <Stack.Screen
+        name="inventory-add"
+        options={{ title: 'Add items', headerBackTitle: 'Inventory' }}
+      />
     </Stack>
   );
 }

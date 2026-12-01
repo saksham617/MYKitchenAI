@@ -1,4 +1,5 @@
 import type { Option } from '@/lib/onboarding';
+import { namesMatch, namesMatchExactly, normaliseText } from '@/lib/search';
 import { supabase } from '@/lib/supabase';
 
 // One dish from the shared recipe catalog (#005: no cooking steps, ever).
@@ -102,25 +103,13 @@ export function sortForHousehold(
 // Dish search (#036)
 // ---------------------------------------------------------------------------
 
-// Lowercase, letters/digits only, single spaces: "Chhole!!  " -> "chhole".
-export function normaliseDishText(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9ऀ-ॿ]+/g, ' ')
-    .trim();
-}
-
-function searchableNames(dish: Dish): string[] {
-  return [dish.name, ...dish.alternate_names].map(normaliseDishText);
-}
+// The matching rules live in lib/search.ts, shared with the Inventory search.
+export const normaliseDishText = normaliseText;
 
 export function matchesSearch(dish: Dish, query: string): boolean {
-  const q = normaliseDishText(query);
-  if (!q) return true;
-  return searchableNames(dish).some((n) => n.includes(q));
+  return namesMatch([dish.name, ...dish.alternate_names], query);
 }
 
 export function isExactMatch(dish: Dish, query: string): boolean {
-  const q = normaliseDishText(query);
-  return q !== '' && searchableNames(dish).includes(q);
+  return namesMatchExactly([dish.name, ...dish.alternate_names], query);
 }
