@@ -206,6 +206,8 @@ export default function InventoryScreen() {
           {hasSpots && !isEditing && (
             <>
               <PrimaryButton label="+ Add items" onPress={() => router.push('/inventory-add')} />
+              {/* DEMO (branch demo-ml): tiered cart, see lib/cart.ts */}
+              <PrimaryButton label="🛒 Shopping cart" color="#6E56CF" onPress={() => router.push('/cart')} />
               {/* DEMO (branch demo-ml): image classifier, see lib/scan.ts */}
               <PrimaryButton
                 label="📷 Scan an item"

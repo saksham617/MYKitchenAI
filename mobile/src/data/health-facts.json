@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "basis": "per 100 g raw",
+  "status": "DRAFT for review: rounded from USDA FoodData Central; to be cross-checked with IFCT 2017 before any real pilot",
+  "disclaimer": "General nutrition information, not medical advice."
+ },
+ "facts": {
+  "Tomato": {
+   "kcal": 18,
+   "protein_g": 0.9,
+   "fibre_g": 1.2,
+   "carbs_g": 3.9,
+   "rich_in": [
+    "Vitamin C",
+    "Lycopene",
+    "Potassium"
+   ],
+   "health_mode_fits": [
+    "lighter_overall"
+   ],
+   "fact": "Lycopene (an antioxidant) is absorbed better when tomatoes are cooked with a little oil.",
+   "cooking_tip": "Cooked tomato gives more lycopene than raw."
+  },
+  "Onion": {
+   "kcal": 40,
+   "protein_g": 1.1,
+   "fibre_g": 1.7,
+   "carbs_g": 9.3,
+   "rich_in": [
+    "Quercetin",
+    "Vitamin C",
+    "Vitamin B6"
+   ],
+   "health_mode_fits": [
+    "lighter_overall"
+   ],
+   "fact": "A source of quercetin, an antioxidant; adds flavour with almost no fat.",
+   "cooking_tip": "Cooking mellows the taste but keeps most of the benefit."
+  },
+  "Potato": {
+   "kcal": 77,
+   "protein_g": 2.0,
+   "fibre_g": 2.2,
+   "carbs_g": 17.5,
+   "rich_in": [
+    "Potassium",
+    "Vitamin C",
+    "Vitamin B6"
+   ],
+   "health_mode_fits": [],
+   "fact": "Filling and rich in potassium.",
+   "cooking_tip": "Higher in starch: boiled or roasted with the skin on is lighter than fried."
+  },
+  "Garlic": {
+   "kcal": 149,
+   "protein_g": 6.4,
+   "fibre_g": 2.1,
+   "carbs_g": 33.1,
+   "rich_in": [
+    "Allicin",
+    "Manganese",
+    "Vitamin B6"
+   ],
+   "health_mode_fits": [
+    "lower_sodium"
+   ],
+   "fact": "Packs strong flavour into very small amounts; allicin forms when it is crushed.",
+   "cooking_tip": "Crush it and wait 10 minutes before cooking to keep more allicin."
+  },
+  "Ginger": {
+   "kcal": 80,
+   "protein_g": 1.8,
+   "fibre_g": 2.0,
+   "carbs_g": 17.8,
+   "rich_in": [
+    "Gingerol",
+    "Magnesium",
+    "Potassium"
+   ],
+   "health_mode_fits": [
+    "lower_sodium"
+   ],
+   "fact": "Traditionally used for digestion and nausea.",
+   "cooking_tip": "Used in small amounts, so its nutrients are modest per serving."
+  },
+  "Lemon": {
+   "kcal": 29,
+   "protein_g": 1.1,
+   "fibre_g": 2.8,
+   "carbs_g": 9.3,
+   "rich_in": [
+    "Vitamin C",
+    "Citric acid"
+   ],
+   "health_mode_fits": [
+    "lower_sodium",
+    "lighter_overall"
+   ],
+   "fact": "Vitamin C helps the body absorb iron from dal and greens.",
+   "cooking_tip": "A squeeze of lemon adds flavour so you can use less salt."
+  },
+  "Capsicum": {
+   "kcal": 20,
+   "protein_g": 0.9,
+   "fibre_g": 1.7,
+   "carbs_g": 4.6,
+   "rich_in": [
+    "Vitamin C",
+    "Vitamin B6",
+    "Vitamin A"
+   ],
+   "health_mode_fits": [
+    "less_oil",
+    "lighter_overall"
+   ],
+   "fact": "Very low in calories but high in vitamin C (red capsicum has even more).",
+   "cooking_tip": "Quick cooking or eating raw keeps the vitamin C."
+  },
+  "Carrot": {
+   "kcal": 41,
+   "protein_g": 0.9,
+   "fibre_g": 2.8,
+   "carbs_g": 9.6,
+   "rich_in": [
+    "Beta-carotene (vitamin A)",
+    "Fibre",
+    "Vitamin K"
+   ],
+   "health_mode_fits": [
+    "more_fibre"
+   ],
+   "fact": "Beta-carotene turns into vitamin A, good for eyes and skin.",
+   "cooking_tip": "Eat it with a little oil or ghee: beta-carotene is fat-soluble."
+  },
+  "Cauliflower": {
+   "kcal": 25,
+   "protein_g": 1.9,
+   "fibre_g": 2.0,
+   "carbs_g": 5.0,
+   "rich_in": [
+    "Vitamin C",
+    "Vitamin K",
+    "Folate"
+   ],
+   "health_mode_fits": [
+    "lighter_overall",
+    "less_oil"
+   ],
+   "fact": "Low in calories, a good filler for lighter meals.",
+   "cooking_tip": "Steaming or stir-frying keeps more vitamin C than long boiling."
+  },
+  "Cabbage": {
+   "kcal": 25,
+   "protein_g": 1.3,
+   "fibre_g": 2.5,
+   "carbs_g": 5.8,
+   "rich_in": [
+    "Vitamin C",
+    "Vitamin K",
+    "Fibre"
+   ],
+   "health_mode_fits": [
+    "more_fibre",
+    "lighter_overall"
+   ],
+   "fact": "Low in calories, high in vitamin C and vitamin K.",
+   "cooking_tip": "Cook it briefly so it stays crunchy and keeps its vitamin C."
+  },
+  "Green peas": {
+   "kcal": 81,
+   "protein_g": 5.4,
+   "fibre_g": 5.7,
+   "carbs_g": 14.5,
+   "rich_in": [
+    "Protein",
+    "Fibre",
+    "Vitamin K",
+    "Folate"
+   ],
+   "health_mode_fits": [
+    "more_protein",
+    "more_fibre"
+   ],
+   "fact": "One of the better plant protein and fibre sources among everyday vegetables.",
+   "cooking_tip": "Frozen peas keep their nutrients well."
+  },
+  "Brinjal (large)": {
+   "kcal": 25,
+   "protein_g": 1.0,
+   "fibre_g": 3.0,
+   "carbs_g": 5.9,
+   "rich_in": [
+    "Fibre",
+    "Manganese",
+    "Potassium"
+   ],
+   "health_mode_fits": [
+    "more_fibre",
+    "lighter_overall"
+   ],
+   "fact": "Low in calories and a decent source of fibre.",
+   "cooking_tip": "It soaks up oil when fried; roasting (as in baingan bharta) keeps it lighter."
+  },
+  "Green chilli": {
+   "kcal": 40,
+   "protein_g": 2.0,
+   "fibre_g": 1.5,
+   "carbs_g": 9.5,
+   "rich_in": [
+    "Vitamin C",
+    "Capsaicin",
+    "Vitamin B6"
+   ],
+   "health_mode_fits": [],
+   "fact": "High in vitamin C per gram, but used in tiny amounts.",
+   "cooking_tip": "Add less for children or if you have acidity."
+  },
+  "Cucumber": {
+   "kcal": 15,
+   "protein_g": 0.7,
+   "fibre_g": 0.5,
+   "carbs_g": 3.6,
+   "rich_in": [
+    "Water (about 95%)",
+    "Vitamin K"
+   ],
+   "health_mode_fits": [
+    "lighter_overall",
+    "less_oil"
+   ],
+   "fact": "Hydrating and very low in calories.",
+   "cooking_tip": "Keep the peel on for extra fibre."
+  },
+  "Spinach": {
+   "kcal": 23,
+   "protein_g": 2.9,
+   "fibre_g": 2.2,
+   "carbs_g": 3.6,
+   "rich_in": [
+    "Iron",
+    "Folate",
+    "Vitamin K",
+    "Vitamin A"
+   ],
+   "health_mode_fits": [
+    "more_protein",
+    "more_fibre",
+    "lighter_overall"
+   ],
+   "fact": "Rich in iron, folate and vitamin K for very few calories.",
+   "cooking_tip": "Pair with lemon or tomato: vitamin C helps absorb the iron."
+  }
+ }
+}

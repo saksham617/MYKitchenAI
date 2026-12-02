@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
@@ -19,6 +20,7 @@ import {
   type SwapReason,
 } from '@/lib/meal-plan';
 import { CUISINES, SPICE_LEVELS } from '@/lib/onboarding';
+import { setApprovedMeal } from '@/lib/plan-store';
 import { loadRecommendInput, rankAll, type Recommendation } from '@/lib/recommend';
 import { formatTime } from '@/lib/times';
 
@@ -57,6 +59,7 @@ function mealLine(meal: NextMeal) {
 
 export function TodaysPlan({ userId, householdId }: { userId: string; householdId: string }) {
   const theme = useTheme();
+  const router = useRouter();
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [times, setTimes] = useState<Loaded | null>(null);
   const [slots, setSlots] = useState<SlotState[]>([]);
@@ -78,6 +81,7 @@ export function TodaysPlan({ userId, householdId }: { userId: string; householdI
       setSlots(r.slots);
     }
     setApproved(null);
+    setApprovedMeal(null);
     setNow(new Date());
     setStatus(r ? 'ready' : 'error');
   }, []);
@@ -143,7 +147,18 @@ export function TodaysPlan({ userId, householdId }: { userId: string; householdI
   const meal = times ? nextMeal(times.mealTimes, times.cook, now) : null;
   const chosen = slots.flatMap((s) => (s.current ? [s.current] : []));
 
-  const approve = () => setApproved({ meal, names: chosen.map((c) => c.dish.name) });
+  const approve = () => {
+    setApproved({ meal, names: chosen.map((c) => c.dish.name) });
+    // The cart screen builds from this (demo: memory only).
+    setApprovedMeal({
+      mealName: meal?.name ?? 'Meal',
+      dishes: chosen.map((c) => ({ id: c.dish.id, name: c.dish.name })),
+    });
+  };
+  const undo = () => {
+    setApproved(null);
+    setApprovedMeal(null);
+  };
 
   return (
     <View style={[styles.section, { backgroundColor: theme.backgroundElement }]}>
@@ -176,11 +191,12 @@ export function TodaysPlan({ userId, householdId }: { userId: string; householdI
                 : ` ${approved.meal.name} at ${formatTime(approved.meal.time)}.`
               : ''}
           </ThemedText>
-          <Pressable onPress={() => setApproved(null)} hitSlop={8}>
+          <Pressable onPress={undo} hitSlop={8}>
             <ThemedText type="small" style={styles.link}>
               Undo
             </ThemedText>
           </Pressable>
+          <PrimaryButton label="🛒 See shopping cart" color="#208AEF" onPress={() => router.push('/cart')} />
           <ThemedText type="small" themeColor="textSecondary">
             Demo: saving &amp; notifying the cook comes in Phase 7/10.
           </ThemedText>

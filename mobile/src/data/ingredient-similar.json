@@ -1,0 +1,2449 @@
+{
+ "meta": {
+  "method": "PPMI + truncated SVD",
+  "dim": 12,
+  "ingredients": 90,
+  "recipes": 118,
+  "pca_explained_variance": 0.337
+ },
+ "ingredients": {
+  "Ajwain": {
+   "x": 0.8385,
+   "y": 0.3867,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Atta",
+     "score": 0.877
+    },
+    {
+     "name": "Kasuri methi",
+     "score": 0.528
+    },
+    {
+     "name": "Sugar",
+     "score": 0.515
+    },
+    {
+     "name": "Kokum",
+     "score": 0.42
+    },
+    {
+     "name": "Cumin seeds",
+     "score": 0.417
+    }
+   ]
+  },
+  "Amchur powder": {
+   "x": 0.7479,
+   "y": 0.557,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Dried red chilli",
+     "score": 0.758
+    },
+    {
+     "name": "Hing",
+     "score": 0.559
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.541
+    },
+    {
+     "name": "Atta",
+     "score": 0.433
+    },
+    {
+     "name": "Besan",
+     "score": 0.374
+    }
+   ]
+  },
+  "Atta": {
+   "x": 0.9385,
+   "y": 0.427,
+   "category": "staple",
+   "recipes": 7,
+   "similar": [
+    {
+     "name": "Ajwain",
+     "score": 0.877
+    },
+    {
+     "name": "Besan",
+     "score": 0.824
+    },
+    {
+     "name": "Cumin seeds",
+     "score": 0.764
+    },
+    {
+     "name": "Hing",
+     "score": 0.745
+    },
+    {
+     "name": "Turmeric powder",
+     "score": 0.684
+    }
+   ]
+  },
+  "Basmati rice": {
+   "x": 0.283,
+   "y": 0.4459,
+   "category": "staple",
+   "recipes": 8,
+   "similar": [
+    {
+     "name": "Vinegar",
+     "score": 0.626
+    },
+    {
+     "name": "Soy sauce",
+     "score": 0.626
+    },
+    {
+     "name": "Cornflour",
+     "score": 0.624
+    },
+    {
+     "name": "Tomato ketchup",
+     "score": 0.619
+    },
+    {
+     "name": "Whole garam masala",
+     "score": 0.596
+    }
+   ]
+  },
+  "Bay leaf": {
+   "x": 0.666,
+   "y": 0.6779,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Whole garam masala",
+     "score": 0.758
+    },
+    {
+     "name": "Mustard oil",
+     "score": 0.69
+    },
+    {
+     "name": "Sugar",
+     "score": 0.504
+    },
+    {
+     "name": "Dried red chilli",
+     "score": 0.356
+    },
+    {
+     "name": "Red chilli powder",
+     "score": 0.312
+    }
+   ]
+  },
+  "Besan": {
+   "x": 0.8521,
+   "y": 0.3907,
+   "category": "staple",
+   "recipes": 10,
+   "similar": [
+    {
+     "name": "Atta",
+     "score": 0.824
+    },
+    {
+     "name": "Kasuri methi",
+     "score": 0.57
+    },
+    {
+     "name": "Sugar",
+     "score": 0.519
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.461
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.421
+    }
+   ]
+  },
+  "Biryani masala": {
+   "x": 0.4965,
+   "y": 0.4978,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Whole garam masala",
+     "score": 0.68
+    },
+    {
+     "name": "Cashews",
+     "score": 0.44
+    },
+    {
+     "name": "Sambar powder",
+     "score": 0.31
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.299
+    },
+    {
+     "name": "Rice",
+     "score": 0.297
+    }
+   ]
+  },
+  "Black pepper": {
+   "x": 0.0198,
+   "y": 0.3317,
+   "category": "staple",
+   "recipes": 13,
+   "similar": [
+    {
+     "name": "Maida",
+     "score": 0.982
+    },
+    {
+     "name": "Soy sauce",
+     "score": 0.708
+    },
+    {
+     "name": "Vinegar",
+     "score": 0.705
+    },
+    {
+     "name": "Olive oil",
+     "score": 0.697
+    },
+    {
+     "name": "Cornflour",
+     "score": 0.694
+    }
+   ]
+  },
+  "Bottle gourd (lauki)": {
+   "x": 1.0,
+   "y": 0.3718,
+   "category": "perishable",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Curry leaves",
+     "score": 0.76
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.393
+    },
+    {
+     "name": "Grated coconut",
+     "score": 0.386
+    },
+    {
+     "name": "Onion",
+     "score": 0.328
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.305
+    }
+   ]
+  },
+  "Bread": {
+   "x": 0.338,
+   "y": 0.4227,
+   "category": "perishable",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Cheese",
+     "score": 0.879
+    },
+    {
+     "name": "Mozzarella cheese",
+     "score": 0.859
+    },
+    {
+     "name": "Milk",
+     "score": 0.664
+    },
+    {
+     "name": "Pav",
+     "score": 0.25
+    },
+    {
+     "name": "Curd",
+     "score": 0.172
+    }
+   ]
+  },
+  "Brinjal (large)": {
+   "x": 0.7603,
+   "y": 0.5735,
+   "category": "perishable",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Tomato",
+     "score": 0.694
+    },
+    {
+     "name": "Green chilli",
+     "score": 0.651
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.65
+    },
+    {
+     "name": "Onion",
+     "score": 0.62
+    },
+    {
+     "name": "Ginger",
+     "score": 0.605
+    }
+   ]
+  },
+  "Butter": {
+   "x": 0.2833,
+   "y": 0.5936,
+   "category": "perishable",
+   "recipes": 14,
+   "similar": [
+    {
+     "name": "Paneer",
+     "score": 0.523
+    },
+    {
+     "name": "Pav",
+     "score": 0.234
+    },
+    {
+     "name": "Curd",
+     "score": 0.137
+    }
+   ]
+  },
+  "Cabbage": {
+   "x": 0.1053,
+   "y": 0.3481,
+   "category": "perishable",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "French beans",
+     "score": 0.577
+    },
+    {
+     "name": "Cauliflower",
+     "score": 0.313
+    },
+    {
+     "name": "Green peas",
+     "score": 0.135
+    },
+    {
+     "name": "Ginger",
+     "score": 0.088
+    },
+    {
+     "name": "Green chilli",
+     "score": 0.048
+    }
+   ]
+  },
+  "Capsicum": {
+   "x": 0.0046,
+   "y": 0.3524,
+   "category": "perishable",
+   "recipes": 13,
+   "similar": [
+    {
+     "name": "French beans",
+     "score": 0.706
+    },
+    {
+     "name": "Cauliflower",
+     "score": 0.478
+    },
+    {
+     "name": "Green peas",
+     "score": 0.245
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.154
+    },
+    {
+     "name": "Tomato",
+     "score": 0.12
+    }
+   ]
+  },
+  "Carrot": {
+   "x": 0.0427,
+   "y": 0.2963,
+   "category": "perishable",
+   "recipes": 11,
+   "similar": [
+    {
+     "name": "Cauliflower",
+     "score": 0.56
+    },
+    {
+     "name": "Green peas",
+     "score": 0.429
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.21
+    },
+    {
+     "name": "Lemon",
+     "score": 0.196
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.141
+    }
+   ]
+  },
+  "Cashews": {
+   "x": 0.6906,
+   "y": 0.7409,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Urad dal",
+     "score": 0.781
+    },
+    {
+     "name": "Garam masala",
+     "score": 0.727
+    },
+    {
+     "name": "Masoor dal",
+     "score": 0.677
+    },
+    {
+     "name": "Chana dal",
+     "score": 0.656
+    },
+    {
+     "name": "Rice",
+     "score": 0.656
+    }
+   ]
+  },
+  "Cauliflower": {
+   "x": 0.244,
+   "y": 0.3857,
+   "category": "perishable",
+   "recipes": 5,
+   "similar": [
+    {
+     "name": "Lemon",
+     "score": 0.786
+    },
+    {
+     "name": "French beans",
+     "score": 0.775
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.75
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.603
+    },
+    {
+     "name": "Carrot",
+     "score": 0.56
+    }
+   ]
+  },
+  "Chana dal": {
+   "x": 0.8756,
+   "y": 0.6473,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Moong dal",
+     "score": 0.979
+    },
+    {
+     "name": "Urad dal",
+     "score": 0.935
+    },
+    {
+     "name": "Cashews",
+     "score": 0.656
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.62
+    },
+    {
+     "name": "Rice",
+     "score": 0.593
+    }
+   ]
+  },
+  "Cheese": {
+   "x": 0.2033,
+   "y": 0.3195,
+   "category": "perishable",
+   "recipes": 5,
+   "similar": [
+    {
+     "name": "Mozzarella cheese",
+     "score": 0.958
+    },
+    {
+     "name": "Bread",
+     "score": 0.879
+    },
+    {
+     "name": "Pav",
+     "score": 0.131
+    },
+    {
+     "name": "Curd",
+     "score": 0.129
+    },
+    {
+     "name": "Fresh cream",
+     "score": 0.079
+    }
+   ]
+  },
+  "Chicken": {
+   "x": 0.2705,
+   "y": 0.6654,
+   "category": "perishable",
+   "recipes": 9,
+   "similar": [
+    {
+     "name": "Mutton",
+     "score": 0.438
+    }
+   ]
+  },
+  "Chilli flakes": {
+   "x": 0.3068,
+   "y": 0.366,
+   "category": "staple",
+   "recipes": 4,
+   "similar": [
+    {
+     "name": "Black pepper",
+     "score": 0.654
+    },
+    {
+     "name": "Maida",
+     "score": 0.621
+    },
+    {
+     "name": "Sugar",
+     "score": 0.219
+    },
+    {
+     "name": "Rajma",
+     "score": 0.124
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.071
+    }
+   ]
+  },
+  "Cooking oil": {
+   "x": 0.6263,
+   "y": 0.4136,
+   "category": "staple",
+   "recipes": 60,
+   "similar": [
+    {
+     "name": "Cumin seeds",
+     "score": 0.605
+    },
+    {
+     "name": "Jaggery",
+     "score": 0.502
+    },
+    {
+     "name": "Kokum",
+     "score": 0.478
+    },
+    {
+     "name": "Toor dal",
+     "score": 0.413
+    },
+    {
+     "name": "Atta",
+     "score": 0.378
+    }
+   ]
+  },
+  "Coriander leaves": {
+   "x": 0.8519,
+   "y": 0.4061,
+   "category": "perishable",
+   "recipes": 36,
+   "similar": [
+    {
+     "name": "Brinjal (large)",
+     "score": 0.65
+    },
+    {
+     "name": "Grated coconut",
+     "score": 0.575
+    },
+    {
+     "name": "Ginger",
+     "score": 0.394
+    },
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.393
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.357
+    }
+   ]
+  },
+  "Coriander powder": {
+   "x": 0.7598,
+   "y": 0.7134,
+   "category": "staple",
+   "recipes": 16,
+   "similar": [
+    {
+     "name": "Dried red chilli",
+     "score": 0.916
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.746
+    },
+    {
+     "name": "Rajma",
+     "score": 0.501
+    },
+    {
+     "name": "Hing",
+     "score": 0.493
+    },
+    {
+     "name": "Garam masala",
+     "score": 0.42
+    }
+   ]
+  },
+  "Cornflour": {
+   "x": 0.0964,
+   "y": 0.4562,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Hakka noodles",
+     "score": 0.966
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.694
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.624
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.162
+    },
+    {
+     "name": "Pasta",
+     "score": 0.111
+    }
+   ]
+  },
+  "Cucumber": {
+   "x": 0.5884,
+   "y": 0.4101,
+   "category": "perishable",
+   "recipes": 4,
+   "similar": [
+    {
+     "name": "Potato",
+     "score": 0.764
+    },
+    {
+     "name": "Lemon",
+     "score": 0.763
+    },
+    {
+     "name": "Cauliflower",
+     "score": 0.75
+    },
+    {
+     "name": "Green peas",
+     "score": 0.63
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.573
+    }
+   ]
+  },
+  "Cumin seeds": {
+   "x": 0.968,
+   "y": 0.4157,
+   "category": "staple",
+   "recipes": 38,
+   "similar": [
+    {
+     "name": "Atta",
+     "score": 0.764
+    },
+    {
+     "name": "Cooking oil",
+     "score": 0.605
+    },
+    {
+     "name": "Dried red chilli",
+     "score": 0.59
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.561
+    },
+    {
+     "name": "Mustard seeds",
+     "score": 0.535
+    }
+   ]
+  },
+  "Curd": {
+   "x": 0.7993,
+   "y": 0.7183,
+   "category": "perishable",
+   "recipes": 22,
+   "similar": [
+    {
+     "name": "Fresh cream",
+     "score": 0.3
+    },
+    {
+     "name": "Paneer",
+     "score": 0.241
+    },
+    {
+     "name": "Bread",
+     "score": 0.172
+    },
+    {
+     "name": "Butter",
+     "score": 0.137
+    },
+    {
+     "name": "Cheese",
+     "score": 0.129
+    }
+   ]
+  },
+  "Curry leaves": {
+   "x": 0.9049,
+   "y": 0.0768,
+   "category": "perishable",
+   "recipes": 23,
+   "similar": [
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.76
+    },
+    {
+     "name": "Drumstick",
+     "score": 0.327
+    },
+    {
+     "name": "Green peas",
+     "score": 0.317
+    },
+    {
+     "name": "French beans",
+     "score": 0.304
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.296
+    }
+   ]
+  },
+  "Dried red chilli": {
+   "x": 0.783,
+   "y": 0.607,
+   "category": "staple",
+   "recipes": 11,
+   "similar": [
+    {
+     "name": "Coriander powder",
+     "score": 0.916
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.818
+    },
+    {
+     "name": "Amchur powder",
+     "score": 0.758
+    },
+    {
+     "name": "Cumin seeds",
+     "score": 0.59
+    },
+    {
+     "name": "Hing",
+     "score": 0.48
+    }
+   ]
+  },
+  "Drumstick": {
+   "x": 0.7029,
+   "y": 0.1468,
+   "category": "perishable",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Small brinjal",
+     "score": 0.692
+    },
+    {
+     "name": "Sweet potato",
+     "score": 0.689
+    },
+    {
+     "name": "Curry leaves",
+     "score": 0.327
+    },
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.249
+    },
+    {
+     "name": "Potato",
+     "score": 0.177
+    }
+   ]
+  },
+  "Eggs": {
+   "x": 0.0476,
+   "y": 0.5189,
+   "category": "perishable",
+   "recipes": 8,
+   "similar": []
+  },
+  "French beans": {
+   "x": 0.1682,
+   "y": 0.2302,
+   "category": "perishable",
+   "recipes": 7,
+   "similar": [
+    {
+     "name": "Green peas",
+     "score": 0.804
+    },
+    {
+     "name": "Cauliflower",
+     "score": 0.775
+    },
+    {
+     "name": "Capsicum",
+     "score": 0.706
+    },
+    {
+     "name": "Cabbage",
+     "score": 0.577
+    },
+    {
+     "name": "Spring onion",
+     "score": 0.572
+    }
+   ]
+  },
+  "Fresh cream": {
+   "x": 0.5698,
+   "y": 0.9701,
+   "category": "perishable",
+   "recipes": 5,
+   "similar": [
+    {
+     "name": "Paneer",
+     "score": 0.888
+    },
+    {
+     "name": "Curd",
+     "score": 0.3
+    },
+    {
+     "name": "Pav",
+     "score": 0.114
+    },
+    {
+     "name": "Mozzarella cheese",
+     "score": 0.096
+    },
+    {
+     "name": "Bread",
+     "score": 0.079
+    }
+   ]
+  },
+  "Garam masala": {
+   "x": 0.6728,
+   "y": 1.0,
+   "category": "staple",
+   "recipes": 14,
+   "similar": [
+    {
+     "name": "Kasuri methi",
+     "score": 0.736
+    },
+    {
+     "name": "Cashews",
+     "score": 0.727
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.569
+    },
+    {
+     "name": "Urad dal",
+     "score": 0.555
+    },
+    {
+     "name": "Chana dal",
+     "score": 0.505
+    }
+   ]
+  },
+  "Garlic": {
+   "x": 0.2474,
+   "y": 0.752,
+   "category": "perishable",
+   "recipes": 52,
+   "similar": [
+    {
+     "name": "Brinjal (large)",
+     "score": 0.35
+    },
+    {
+     "name": "Green chilli",
+     "score": 0.25
+    },
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.216
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.101
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.057
+    }
+   ]
+  },
+  "Ghee": {
+   "x": 0.9052,
+   "y": 0.5421,
+   "category": "staple",
+   "recipes": 29,
+   "similar": []
+  },
+  "Ginger": {
+   "x": 0.7382,
+   "y": 0.9156,
+   "category": "perishable",
+   "recipes": 55,
+   "similar": [
+    {
+     "name": "Brinjal (large)",
+     "score": 0.605
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.394
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.186
+    },
+    {
+     "name": "Spring onion",
+     "score": 0.122
+    },
+    {
+     "name": "Capsicum",
+     "score": 0.097
+    }
+   ]
+  },
+  "Goda masala": {
+   "x": 0.7969,
+   "y": 0.1773,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Sesame seeds",
+     "score": 0.721
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.713
+    },
+    {
+     "name": "Tamarind",
+     "score": 0.628
+    },
+    {
+     "name": "Kokum",
+     "score": 0.518
+    },
+    {
+     "name": "Mustard seeds",
+     "score": 0.399
+    }
+   ]
+  },
+  "Grated coconut": {
+   "x": 0.8052,
+   "y": 0.2166,
+   "category": "perishable",
+   "recipes": 13,
+   "similar": [
+    {
+     "name": "Coriander leaves",
+     "score": 0.575
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.521
+    },
+    {
+     "name": "Lemon",
+     "score": 0.43
+    },
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.386
+    },
+    {
+     "name": "Tomato",
+     "score": 0.382
+    }
+   ]
+  },
+  "Green chilli": {
+   "x": 0.9212,
+   "y": 0.5179,
+   "category": "perishable",
+   "recipes": 61,
+   "similar": [
+    {
+     "name": "Brinjal (large)",
+     "score": 0.651
+    },
+    {
+     "name": "Grated coconut",
+     "score": 0.332
+    },
+    {
+     "name": "Garlic",
+     "score": 0.25
+    },
+    {
+     "name": "Small brinjal",
+     "score": 0.134
+    },
+    {
+     "name": "French beans",
+     "score": 0.104
+    }
+   ]
+  },
+  "Green peas": {
+   "x": 0.4266,
+   "y": 0.3035,
+   "category": "perishable",
+   "recipes": 7,
+   "similar": [
+    {
+     "name": "French beans",
+     "score": 0.804
+    },
+    {
+     "name": "Lemon",
+     "score": 0.74
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.656
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.63
+    },
+    {
+     "name": "Potato",
+     "score": 0.463
+    }
+   ]
+  },
+  "Hakka noodles": {
+   "x": 0.1413,
+   "y": 0.3761,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Red chilli sauce",
+     "score": 0.983
+    },
+    {
+     "name": "Tomato ketchup",
+     "score": 0.968
+    },
+    {
+     "name": "Cornflour",
+     "score": 0.966
+    },
+    {
+     "name": "Maida",
+     "score": 0.69
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.638
+    }
+   ]
+  },
+  "Hing": {
+   "x": 0.9957,
+   "y": 0.2881,
+   "category": "staple",
+   "recipes": 29,
+   "similar": [
+    {
+     "name": "Atta",
+     "score": 0.745
+    },
+    {
+     "name": "Rice",
+     "score": 0.712
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.596
+    },
+    {
+     "name": "Amchur powder",
+     "score": 0.559
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.547
+    }
+   ]
+  },
+  "Jaggery": {
+   "x": 0.962,
+   "y": 0.0364,
+   "category": "staple",
+   "recipes": 10,
+   "similar": [
+    {
+     "name": "Toor dal",
+     "score": 0.921
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.919
+    },
+    {
+     "name": "Tamarind",
+     "score": 0.901
+    },
+    {
+     "name": "Sesame seeds",
+     "score": 0.798
+    },
+    {
+     "name": "Rice",
+     "score": 0.753
+    }
+   ]
+  },
+  "Kasuri methi": {
+   "x": 0.6691,
+   "y": 0.845,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Garam masala",
+     "score": 0.736
+    },
+    {
+     "name": "Rajma",
+     "score": 0.687
+    },
+    {
+     "name": "Cashews",
+     "score": 0.612
+    },
+    {
+     "name": "Besan",
+     "score": 0.57
+    },
+    {
+     "name": "Ajwain",
+     "score": 0.528
+    }
+   ]
+  },
+  "Kokum": {
+   "x": 0.9811,
+   "y": 0.1144,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Tamarind",
+     "score": 0.733
+    },
+    {
+     "name": "Atta",
+     "score": 0.673
+    },
+    {
+     "name": "Sesame seeds",
+     "score": 0.645
+    },
+    {
+     "name": "Rice",
+     "score": 0.638
+    },
+    {
+     "name": "Sambar powder",
+     "score": 0.563
+    }
+   ]
+  },
+  "Lemon": {
+   "x": 0.616,
+   "y": 0.3688,
+   "category": "perishable",
+   "recipes": 13,
+   "similar": [
+    {
+     "name": "Cauliflower",
+     "score": 0.786
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.763
+    },
+    {
+     "name": "Green peas",
+     "score": 0.74
+    },
+    {
+     "name": "Potato",
+     "score": 0.735
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.691
+    }
+   ]
+  },
+  "Maida": {
+   "x": 0.0,
+   "y": 0.3571,
+   "category": "staple",
+   "recipes": 9,
+   "similar": [
+    {
+     "name": "Black pepper",
+     "score": 0.982
+    },
+    {
+     "name": "Soy sauce",
+     "score": 0.747
+    },
+    {
+     "name": "Vinegar",
+     "score": 0.742
+    },
+    {
+     "name": "Mixed herbs (oregano)",
+     "score": 0.711
+    },
+    {
+     "name": "Hakka noodles",
+     "score": 0.69
+    }
+   ]
+  },
+  "Makki ka atta": {
+   "x": 0.5813,
+   "y": 0.7363,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Rajma",
+     "score": 0.527
+    },
+    {
+     "name": "Kasuri methi",
+     "score": 0.525
+    },
+    {
+     "name": "Garam masala",
+     "score": 0.339
+    },
+    {
+     "name": "Atta",
+     "score": 0.235
+    },
+    {
+     "name": "Cashews",
+     "score": 0.231
+    }
+   ]
+  },
+  "Masoor dal": {
+   "x": 0.7722,
+   "y": 0.7329,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Cashews",
+     "score": 0.677
+    },
+    {
+     "name": "Whole garam masala",
+     "score": 0.585
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.541
+    },
+    {
+     "name": "Rice",
+     "score": 0.436
+    },
+    {
+     "name": "Toor dal",
+     "score": 0.333
+    }
+   ]
+  },
+  "Methi leaves": {
+   "x": 0.7117,
+   "y": 0.4082,
+   "category": "perishable",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Sweet potato",
+     "score": 0.68
+    },
+    {
+     "name": "Small brinjal",
+     "score": 0.666
+    },
+    {
+     "name": "Grated coconut",
+     "score": 0.521
+    },
+    {
+     "name": "Potato",
+     "score": 0.476
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.357
+    }
+   ]
+  },
+  "Methi seeds": {
+   "x": 0.8617,
+   "y": 0.7059,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Dried red chilli",
+     "score": 0.818
+    },
+    {
+     "name": "Coriander powder",
+     "score": 0.746
+    },
+    {
+     "name": "Red chilli powder",
+     "score": 0.645
+    },
+    {
+     "name": "Chana dal",
+     "score": 0.62
+    },
+    {
+     "name": "Moong dal",
+     "score": 0.576
+    }
+   ]
+  },
+  "Milk": {
+   "x": 0.319,
+   "y": 0.2257,
+   "category": "perishable",
+   "recipes": 7,
+   "similar": [
+    {
+     "name": "Mozzarella cheese",
+     "score": 0.737
+    },
+    {
+     "name": "Bread",
+     "score": 0.664
+    },
+    {
+     "name": "Fresh cream",
+     "score": 0.074
+    },
+    {
+     "name": "Paneer",
+     "score": 0.043
+    },
+    {
+     "name": "Pav",
+     "score": 0.035
+    }
+   ]
+  },
+  "Mint leaves": {
+   "x": 0.6119,
+   "y": 0.6756,
+   "category": "perishable",
+   "recipes": 7,
+   "similar": [
+    {
+     "name": "Lemon",
+     "score": 0.691
+    },
+    {
+     "name": "Green peas",
+     "score": 0.656
+    },
+    {
+     "name": "Cauliflower",
+     "score": 0.603
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.573
+    },
+    {
+     "name": "Potato",
+     "score": 0.527
+    }
+   ]
+  },
+  "Mixed herbs (oregano)": {
+   "x": 0.225,
+   "y": 0.3203,
+   "category": "staple",
+   "recipes": 8,
+   "similar": [
+    {
+     "name": "Maida",
+     "score": 0.711
+    },
+    {
+     "name": "Sugar",
+     "score": 0.207
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.13
+    },
+    {
+     "name": "Soy sauce",
+     "score": 0.094
+    },
+    {
+     "name": "Vinegar",
+     "score": 0.089
+    }
+   ]
+  },
+  "Moong dal": {
+   "x": 0.8669,
+   "y": 0.6463,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Chana dal",
+     "score": 0.979
+    },
+    {
+     "name": "Urad dal",
+     "score": 0.895
+    },
+    {
+     "name": "Atta",
+     "score": 0.596
+    },
+    {
+     "name": "Cashews",
+     "score": 0.587
+    },
+    {
+     "name": "Methi seeds",
+     "score": 0.576
+    }
+   ]
+  },
+  "Mozzarella cheese": {
+   "x": 0.2504,
+   "y": 0.3173,
+   "category": "perishable",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Cheese",
+     "score": 0.958
+    },
+    {
+     "name": "Bread",
+     "score": 0.859
+    },
+    {
+     "name": "Milk",
+     "score": 0.737
+    },
+    {
+     "name": "Fresh cream",
+     "score": 0.096
+    },
+    {
+     "name": "Pav",
+     "score": 0.064
+    }
+   ]
+  },
+  "Mustard oil": {
+   "x": 0.6462,
+   "y": 0.4726,
+   "category": "staple",
+   "recipes": 9,
+   "similar": [
+    {
+     "name": "Sugar",
+     "score": 0.754
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.69
+    },
+    {
+     "name": "Whole garam masala",
+     "score": 0.52
+    },
+    {
+     "name": "Masoor dal",
+     "score": 0.27
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.182
+    }
+   ]
+  },
+  "Mustard seeds": {
+   "x": 0.9086,
+   "y": 0.0056,
+   "category": "staple",
+   "recipes": 24,
+   "similar": [
+    {
+     "name": "Tamarind",
+     "score": 0.877
+    },
+    {
+     "name": "Sesame seeds",
+     "score": 0.703
+    },
+    {
+     "name": "Cumin seeds",
+     "score": 0.535
+    },
+    {
+     "name": "Goda masala",
+     "score": 0.399
+    },
+    {
+     "name": "Atta",
+     "score": 0.355
+    }
+   ]
+  },
+  "Mutton": {
+   "x": 0.7145,
+   "y": 0.9106,
+   "category": "perishable",
+   "recipes": 5,
+   "similar": [
+    {
+     "name": "Chicken",
+     "score": 0.438
+    }
+   ]
+  },
+  "Olive oil": {
+   "x": 0.2882,
+   "y": 0.3565,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Pasta",
+     "score": 0.966
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.697
+    },
+    {
+     "name": "Maida",
+     "score": 0.661
+    },
+    {
+     "name": "Sugar",
+     "score": 0.236
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.145
+    }
+   ]
+  },
+  "Onion": {
+   "x": 0.6909,
+   "y": 0.9362,
+   "category": "perishable",
+   "recipes": 49,
+   "similar": [
+    {
+     "name": "Brinjal (large)",
+     "score": 0.62
+    },
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.328
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.247
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.134
+    },
+    {
+     "name": "Curry leaves",
+     "score": 0.121
+    }
+   ]
+  },
+  "Panch phoron": {
+   "x": 0.6353,
+   "y": 0.3214,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Sugar",
+     "score": 0.632
+    },
+    {
+     "name": "Masoor dal",
+     "score": 0.282
+    },
+    {
+     "name": "Mustard seeds",
+     "score": 0.26
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.141
+    },
+    {
+     "name": "Whole garam masala",
+     "score": 0.121
+    }
+   ]
+  },
+  "Paneer": {
+   "x": 0.4271,
+   "y": 0.8785,
+   "category": "perishable",
+   "recipes": 4,
+   "similar": [
+    {
+     "name": "Fresh cream",
+     "score": 0.888
+    },
+    {
+     "name": "Butter",
+     "score": 0.523
+    },
+    {
+     "name": "Curd",
+     "score": 0.241
+    },
+    {
+     "name": "Pav",
+     "score": 0.167
+    },
+    {
+     "name": "Cheese",
+     "score": 0.047
+    }
+   ]
+  },
+  "Pasta": {
+   "x": 0.2534,
+   "y": 0.3659,
+   "category": "staple",
+   "recipes": 3,
+   "similar": [
+    {
+     "name": "Olive oil",
+     "score": 0.966
+    },
+    {
+     "name": "Sugar",
+     "score": 0.222
+    },
+    {
+     "name": "Rajma",
+     "score": 0.152
+    },
+    {
+     "name": "Red chilli sauce",
+     "score": 0.115
+    },
+    {
+     "name": "Cornflour",
+     "score": 0.111
+    }
+   ]
+  },
+  "Pav": {
+   "x": 0.5527,
+   "y": 0.4472,
+   "category": "perishable",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Bread",
+     "score": 0.25
+    },
+    {
+     "name": "Butter",
+     "score": 0.234
+    },
+    {
+     "name": "Paneer",
+     "score": 0.167
+    },
+    {
+     "name": "Cheese",
+     "score": 0.131
+    },
+    {
+     "name": "Fresh cream",
+     "score": 0.114
+    }
+   ]
+  },
+  "Peanuts": {
+   "x": 0.9347,
+   "y": 0.0,
+   "category": "staple",
+   "recipes": 9,
+   "similar": [
+    {
+     "name": "Jaggery",
+     "score": 0.919
+    },
+    {
+     "name": "Sesame seeds",
+     "score": 0.902
+    },
+    {
+     "name": "Tamarind",
+     "score": 0.89
+    },
+    {
+     "name": "Toor dal",
+     "score": 0.749
+    },
+    {
+     "name": "Goda masala",
+     "score": 0.713
+    }
+   ]
+  },
+  "Poppy seeds": {
+   "x": 0.6166,
+   "y": 0.2756,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Sugar",
+     "score": 0.642
+    },
+    {
+     "name": "Mustard seeds",
+     "score": 0.291
+    },
+    {
+     "name": "Masoor dal",
+     "score": 0.172
+    },
+    {
+     "name": "Sambar powder",
+     "score": 0.129
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.116
+    }
+   ]
+  },
+  "Potato": {
+   "x": 0.6642,
+   "y": 0.4297,
+   "category": "perishable",
+   "recipes": 15,
+   "similar": [
+    {
+     "name": "Cucumber",
+     "score": 0.764
+    },
+    {
+     "name": "Lemon",
+     "score": 0.735
+    },
+    {
+     "name": "Mint leaves",
+     "score": 0.527
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.476
+    },
+    {
+     "name": "Brinjal (large)",
+     "score": 0.47
+    }
+   ]
+  },
+  "Rajma": {
+   "x": 0.6234,
+   "y": 0.9557,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Kasuri methi",
+     "score": 0.687
+    },
+    {
+     "name": "Makki ka atta",
+     "score": 0.527
+    },
+    {
+     "name": "Coriander powder",
+     "score": 0.501
+    },
+    {
+     "name": "Cashews",
+     "score": 0.389
+    },
+    {
+     "name": "Cooking oil",
+     "score": 0.36
+    }
+   ]
+  },
+  "Red chilli powder": {
+   "x": 0.8337,
+   "y": 0.7426,
+   "category": "staple",
+   "recipes": 45,
+   "similar": [
+    {
+     "name": "Methi seeds",
+     "score": 0.645
+    },
+    {
+     "name": "Hing",
+     "score": 0.543
+    },
+    {
+     "name": "Kasuri methi",
+     "score": 0.399
+    },
+    {
+     "name": "Besan",
+     "score": 0.369
+    },
+    {
+     "name": "Bay leaf",
+     "score": 0.312
+    }
+   ]
+  },
+  "Red chilli sauce": {
+   "x": 0.0998,
+   "y": 0.4251,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Hakka noodles",
+     "score": 0.983
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.692
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.591
+    },
+    {
+     "name": "Pasta",
+     "score": 0.115
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.11
+    }
+   ]
+  },
+  "Rice": {
+   "x": 0.8745,
+   "y": 0.2175,
+   "category": "staple",
+   "recipes": 8,
+   "similar": [
+    {
+     "name": "Sambar powder",
+     "score": 0.869
+    },
+    {
+     "name": "Toor dal",
+     "score": 0.804
+    },
+    {
+     "name": "Jaggery",
+     "score": 0.753
+    },
+    {
+     "name": "Tamarind",
+     "score": 0.717
+    },
+    {
+     "name": "Hing",
+     "score": 0.712
+    }
+   ]
+  },
+  "Sambar powder": {
+   "x": 0.7523,
+   "y": 0.0859,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Rice",
+     "score": 0.869
+    },
+    {
+     "name": "Jaggery",
+     "score": 0.75
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.655
+    },
+    {
+     "name": "Sesame seeds",
+     "score": 0.586
+    },
+    {
+     "name": "Kokum",
+     "score": 0.563
+    }
+   ]
+  },
+  "Sesame seeds": {
+   "x": 0.8845,
+   "y": 0.1262,
+   "category": "staple",
+   "recipes": 6,
+   "similar": [
+    {
+     "name": "Tamarind",
+     "score": 0.925
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.902
+    },
+    {
+     "name": "Jaggery",
+     "score": 0.798
+    },
+    {
+     "name": "Goda masala",
+     "score": 0.721
+    },
+    {
+     "name": "Mustard seeds",
+     "score": 0.703
+    }
+   ]
+  },
+  "Small brinjal": {
+   "x": 0.7239,
+   "y": 0.176,
+   "category": "perishable",
+   "recipes": 4,
+   "similar": [
+    {
+     "name": "Drumstick",
+     "score": 0.692
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.666
+    },
+    {
+     "name": "Potato",
+     "score": 0.41
+    },
+    {
+     "name": "Curry leaves",
+     "score": 0.277
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.257
+    }
+   ]
+  },
+  "Soy sauce": {
+   "x": 0.0916,
+   "y": 0.3818,
+   "category": "staple",
+   "recipes": 10,
+   "similar": [
+    {
+     "name": "Maida",
+     "score": 0.747
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.708
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.626
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.134
+    },
+    {
+     "name": "Pasta",
+     "score": 0.108
+    }
+   ]
+  },
+  "Spinach": {
+   "x": 0.597,
+   "y": 0.8263,
+   "category": "perishable",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Tomato",
+     "score": 0.536
+    },
+    {
+     "name": "Brinjal (large)",
+     "score": 0.273
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.25
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.145
+    },
+    {
+     "name": "Bottle gourd (lauki)",
+     "score": 0.059
+    }
+   ]
+  },
+  "Spring onion": {
+   "x": 0.0916,
+   "y": 0.3818,
+   "category": "perishable",
+   "recipes": 10,
+   "similar": [
+    {
+     "name": "French beans",
+     "score": 0.572
+    },
+    {
+     "name": "Cauliflower",
+     "score": 0.316
+    },
+    {
+     "name": "Green peas",
+     "score": 0.125
+    },
+    {
+     "name": "Ginger",
+     "score": 0.122
+    },
+    {
+     "name": "Onion",
+     "score": 0.072
+    }
+   ]
+  },
+  "Sugar": {
+   "x": 0.7089,
+   "y": 0.2523,
+   "category": "staple",
+   "recipes": 14,
+   "similar": [
+    {
+     "name": "Mustard oil",
+     "score": 0.754
+    },
+    {
+     "name": "Poppy seeds",
+     "score": 0.642
+    },
+    {
+     "name": "Panch phoron",
+     "score": 0.632
+    },
+    {
+     "name": "Besan",
+     "score": 0.519
+    },
+    {
+     "name": "Ajwain",
+     "score": 0.515
+    }
+   ]
+  },
+  "Sweet potato": {
+   "x": 0.6603,
+   "y": 0.2732,
+   "category": "perishable",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Drumstick",
+     "score": 0.689
+    },
+    {
+     "name": "Methi leaves",
+     "score": 0.68
+    },
+    {
+     "name": "Potato",
+     "score": 0.467
+    },
+    {
+     "name": "Grated coconut",
+     "score": 0.359
+    },
+    {
+     "name": "Coriander leaves",
+     "score": 0.134
+    }
+   ]
+  },
+  "Tamarind": {
+   "x": 0.8778,
+   "y": 0.0558,
+   "category": "staple",
+   "recipes": 9,
+   "similar": [
+    {
+     "name": "Sesame seeds",
+     "score": 0.925
+    },
+    {
+     "name": "Jaggery",
+     "score": 0.901
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.89
+    },
+    {
+     "name": "Mustard seeds",
+     "score": 0.877
+    },
+    {
+     "name": "Kokum",
+     "score": 0.733
+    }
+   ]
+  },
+  "Tomato": {
+   "x": 0.7666,
+   "y": 0.7637,
+   "category": "perishable",
+   "recipes": 36,
+   "similar": [
+    {
+     "name": "Brinjal (large)",
+     "score": 0.694
+    },
+    {
+     "name": "Spinach",
+     "score": 0.536
+    },
+    {
+     "name": "Grated coconut",
+     "score": 0.382
+    },
+    {
+     "name": "Cucumber",
+     "score": 0.291
+    },
+    {
+     "name": "Curry leaves",
+     "score": 0.241
+    }
+   ]
+  },
+  "Tomato ketchup": {
+   "x": 0.0992,
+   "y": 0.4411,
+   "category": "staple",
+   "recipes": 2,
+   "similar": [
+    {
+     "name": "Vinegar",
+     "score": 0.984
+    },
+    {
+     "name": "Hakka noodles",
+     "score": 0.968
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.673
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.619
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.171
+    }
+   ]
+  },
+  "Toor dal": {
+   "x": 0.981,
+   "y": 0.1528,
+   "category": "staple",
+   "recipes": 12,
+   "similar": [
+    {
+     "name": "Jaggery",
+     "score": 0.921
+    },
+    {
+     "name": "Rice",
+     "score": 0.804
+    },
+    {
+     "name": "Peanuts",
+     "score": 0.749
+    },
+    {
+     "name": "Tamarind",
+     "score": 0.722
+    },
+    {
+     "name": "Atta",
+     "score": 0.622
+    }
+   ]
+  },
+  "Turmeric powder": {
+   "x": 0.9695,
+   "y": 0.502,
+   "category": "staple",
+   "recipes": 52,
+   "similar": [
+    {
+     "name": "Atta",
+     "score": 0.684
+    },
+    {
+     "name": "Rice",
+     "score": 0.436
+    },
+    {
+     "name": "Sesame seeds",
+     "score": 0.363
+    },
+    {
+     "name": "Rajma",
+     "score": 0.317
+    },
+    {
+     "name": "Sambar powder",
+     "score": 0.245
+    }
+   ]
+  },
+  "Urad dal": {
+   "x": 0.783,
+   "y": 0.687,
+   "category": "staple",
+   "recipes": 5,
+   "similar": [
+    {
+     "name": "Chana dal",
+     "score": 0.935
+    },
+    {
+     "name": "Moong dal",
+     "score": 0.895
+    },
+    {
+     "name": "Cashews",
+     "score": 0.781
+    },
+    {
+     "name": "Whole garam masala",
+     "score": 0.582
+    },
+    {
+     "name": "Garam masala",
+     "score": 0.555
+    }
+   ]
+  },
+  "Vinegar": {
+   "x": 0.0973,
+   "y": 0.3843,
+   "category": "staple",
+   "recipes": 10,
+   "similar": [
+    {
+     "name": "Tomato ketchup",
+     "score": 0.984
+    },
+    {
+     "name": "Maida",
+     "score": 0.742
+    },
+    {
+     "name": "Black pepper",
+     "score": 0.705
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.626
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.131
+    }
+   ]
+  },
+  "Whole garam masala": {
+   "x": 0.6548,
+   "y": 0.7391,
+   "category": "staple",
+   "recipes": 8,
+   "similar": [
+    {
+     "name": "Bay leaf",
+     "score": 0.758
+    },
+    {
+     "name": "Biryani masala",
+     "score": 0.68
+    },
+    {
+     "name": "Basmati rice",
+     "score": 0.596
+    },
+    {
+     "name": "Masoor dal",
+     "score": 0.585
+    },
+    {
+     "name": "Urad dal",
+     "score": 0.582
+    }
+   ]
+  }
+ }
+}

@@ -4,10 +4,13 @@ import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { PrimaryButton } from '@/components/primary-button';
+import { ScanInfoCard } from '@/components/scan-info-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useAuth } from '@/lib/auth';
+import { useHousehold } from '@/lib/household';
 import { CONFIDENT, predictPhoto, type Prediction } from '@/lib/scan';
 
 // DEMO (branch demo-ml): "Scan an item". Take or pick a photo, the
@@ -27,6 +30,8 @@ const PICKER_OPTIONS: ImagePicker.ImagePickerOptions = {
 
 export default function ScanScreen() {
   const theme = useTheme();
+  const { session } = useAuth();
+  const { household } = useHousehold();
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [predictions, setPredictions] = useState<Prediction[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -142,6 +147,15 @@ export default function ScanScreen() {
               ask you instead of guessing.
             </ThemedText>
           </View>
+        )}
+
+        {picked && session?.user.id && household?.id && (
+          <ScanInfoCard
+            key={picked} // a new pick starts a fresh card
+            ingredientName={picked}
+            userId={session.user.id}
+            householdId={household.id}
+          />
         )}
       </ScrollView>
     </ThemedView>
