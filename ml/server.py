@@ -13,6 +13,8 @@ app bundle when Expo starts).
 Run:  ml/.venv/bin/python ml/server.py
 """
 
+import base64
+import binascii
 import io
 import socket
 import time
@@ -21,6 +23,7 @@ from pathlib import Path
 import torch
 import uvicorn
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from pydantic import BaseModel
 from PIL import Image, ImageOps, UnidentifiedImageError
 from torch import nn
 from torchvision import models, transforms
@@ -78,6 +81,27 @@ async def predict(image: UploadFile = File(...)):
     preds = predict_image(img)
     ms = round((time.perf_counter() - start) * 1000)
     print(f"predict: {preds[0]['ingredient']} {preds[0]['confidence']:.0%} ({ms} ms)", flush=True)
+    return {"predictions": preds, "ms": ms}
+
+
+class B64Body(BaseModel):
+    image_b64: str
+
+
+@app.post("/predict_b64")
+def predict_b64(body: B64Body):
+    """Same as /predict, but the photo arrives as base64 in JSON (the app uses this)."""
+    start = time.perf_counter()
+    data = body.image_b64
+    if "," in data[:100]:  # tolerate a "data:image/jpeg;base64," prefix
+        data = data.split(",", 1)[1]
+    try:
+        raw = base64.b64decode(data, validate=False)
+    except (binascii.Error, ValueError):
+        raise HTTPException(400, "image_b64 isn't valid base64.")
+    preds = predict_image(load_image(raw))
+    ms = round((time.perf_counter() - start) * 1000)
+    print(f"predict_b64: {preds[0]['ingredient']} {preds[0]['confidence']:.0%} ({ms} ms)", flush=True)
     return {"predictions": preds, "ms": ms}
 
 
