@@ -141,3 +141,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# AIML research datasets and caches (large, re-downloadable)
+research/data/
+research/.venv/

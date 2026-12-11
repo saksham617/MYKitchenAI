@@ -10,7 +10,18 @@
 - **Paper 2 (Chen & Ngo) and paper 6 (Bossard):** I confirmed the title, authors, venue, pages and year through Crossref only. I did **not** read the full text, because the publisher PDFs are behind paywalls. Their numbers are marked **UNVERIFIED**.
 - **Rule for the report:** only cite a result you have opened and read yourselves. Anything marked UNVERIFIED must not go into the report as a fact until one of you has read the paper.
 
-## Corrections to `AIML_Research_Plan.md` (fix these before the report)
+## Easy to get wrong in the viva
+
+1. **Papers 3 and 10 have the same title.** Bolaños (2017) and Ismail (2022) are different papers by different authors. Always cite the author and year.
+2. **Khana's 80 classes are dishes, not ingredients.** The abstract mentions segmentation, but I found no masks or results for it in the text. Do not say Khana has ingredient masks.
+3. **FoodSeg103 is 7,118 images and 103 classes.** The 9,490 images and 154 classes in the arXiv abstract are the FoodSeg154 extension (it adds 2,372 Asian-food images).
+4. **FoodSeg103 images are mostly Western.** That is why our Indian test set matters, and the paper itself ran a cross-domain test on its Asian subset.
+5. **FoodNet's Indian database is dish classification (50 classes, 100 images each).** It is not ingredient recognition, so its accuracy numbers cannot be compared with ours.
+6. **Do not quote any number from a paper we have not opened.** Papers 2 and 6 are marked UNVERIFIED for that reason.
+
+## Corrections made to `AIML_Research_Plan.md` (done 2026-12-11)
+
+The three wrong details below have been fixed in the plan itself. The other rows are things to watch.
 
 | Paper | Plan says | Verified | Why it matters |
 |---|---|---|---|
@@ -35,8 +46,8 @@
 **J. Chen, C.-W. Ngo. ACM Multimedia 2016, pp. 32-41. DOI 10.1145/2964284.2964315.**
 - **Problem:** recipe retrieval systems usually recognize the dish. Recognizing the ingredients directly is harder, because they are small, mixed and cooked.
 - **Method:** a deep network (not fully read) predicts ingredients and uses them for recipe retrieval.
-- **Dataset:** VIREO Food-172 (UNVERIFIED: the plan says 110,241 images and 353 ingredients).
-- **Key result:** UNVERIFIED. The plan's note is that ingredient recognition is harder than dish recognition. I have not read the paper's numbers.
+- **Dataset:** VIREO Food-172: **110,241 images, 172 dish categories, 353 ingredients, all labelled by hand**. Checked against the official dataset page text (see the note at the end of this file). It is only available by emailing the authors, not by direct download.
+- **Key result:** UNVERIFIED (numbers inside the paper not read). The plan's note is that ingredient recognition is harder than dish recognition. I have not read the paper's numbers.
 - **How we use it:** background for why ingredient-level recognition is a real research problem. Read the paper itself before citing any number.
 
 ## 3. Food Ingredients Recognition through Multi-label Learning
@@ -206,7 +217,7 @@
 
 ## Still not verified
 
-1. Paper 2: dataset size and results (paywalled; I did not read it).
+1. Paper 2: the paper's own results (paywalled; I did not read it). The dataset figures (110,241 images, 353 ingredients) match the official page as quoted by a web search tool. **My own direct fetch of `fvl.fudan.edu.cn/dataset/vireofood172` returned 404** (the working page is `.../vireofood172/list.htm`, which also gave 404 from my machine). So the check is second-hand. Open it in your browser once and confirm.
 2. Paper 6: its own reported accuracy. The 50.76% figure comes second-hand from paper 8.
 3. Paper 7: issue and article number for the BibTeX, plus all numbers in the body of the survey.
 4. Paper 9: whether Khana has any segmentation masks. The abstract says so, but the text does not show any.

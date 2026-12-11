@@ -60,13 +60,13 @@ Papers 1-10 were checked online (title, authors, venue). Papers 11-20 are standa
 1. **X. Wu, X. Fu, Y. Liu, E.-P. Lim, S. C. H. Hoi, Q. Sun**, "A Large-Scale Benchmark for Food Image Segmentation," *ACM Multimedia*, 2021. arXiv:2105.05409. *(FoodSeg103, 103 ingredient classes; our main dataset.)*
 2. **J. Chen, C.-W. Ngo**, "Deep-based Ingredient Recognition for Cooking Recipe Retrieval," *ACM Multimedia*, 2016, pp. 32-41. *(VIREO Food-172: 110,241 images, 353 ingredients; ingredient recognition is harder than dish recognition.)*
 3. **M. Bolaños, A. Ferrà, P. Radeva**, "Food Ingredients Recognition through Multi-label Learning," 2017. arXiv:1707.08816. *(Ingredients101; ingredient recognition as multi-label learning with a pretrained CNN.)*
-4. **A. Salvador, M. Drozdzal, X. Giró-i-Nieto, A. Romero**, "Inverse Cooking: Recipe Generation from Food Images," *CVPR*, 2019, pp. 10453-10462. *(Predicts the ingredient set from an image as a first step.)*
-5. **Q. Thames et al.**, "Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food," *CVPR*, 2021, pp. 8903-8911. *(About 5k dishes with ingredient weights and nutrition.)*
+4. **A. Salvador, M. Drozdzal, X. Giró-i-Nieto, A. Romero**, "Inverse Cooking: Recipe Generation from Food Images," *CVPR*, 2019, pp. 10445-10454. *(Predicts the ingredient set from an image as a first step.)*
+5. **Q. Thames et al.**, "Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food," *CVPR*, 2021, pp. 8899-8907. *(About 5k dishes with ingredient weights and nutrition.)*
 6. **L. Bossard, M. Guillaumin, L. Van Gool**, "Food-101: Mining Discriminative Components with Random Forests," *ECCV*, 2014. *(Classic food recognition benchmark.)*
 7. **W. Min, S. Jiang, L. Liu, Y. Rui, R. Jain**, "A Survey on Food Computing," *ACM Computing Surveys*, 2019. arXiv:1808.07202. *(Overview of the whole field; good for the literature chapter.)*
 8. **P. Pandey, A. Deepthi, B. Mandal, N. B. Puhan**, "FoodNet: Recognizing Foods Using Ensemble of Deep Networks," *IEEE Signal Processing Letters*, 2017. arXiv:1709.09429. *(Includes an Indian food image database.)*
 9. **"Khana: A Comprehensive Indian Cuisine Dataset,"** arXiv:2509.06006, 2025. *(Recent Indian food benchmark, 80 classes; check its related-work table for more Indian datasets.)*
-10. **N. Ismail, Y. Yuan**, "Food Ingredients Recognition through Multi-label Learning," arXiv:2210.14147, 2022. *(Multi-label ingredient detection on Nutrition5k with several modern networks; a close comparison for T1.)*
+10. **R. Ismail, Z. Yuan**, "Food Ingredients Recognition through Multi-label Learning," arXiv:2210.14147, 2022 (arXiv preprint, no venue). *(Multi-label ingredient detection on Nutrition5k with several modern networks; a close comparison for T1.)*
 
 ### Methods papers (models, losses, explanations)
 11. **K. He et al.**, "Deep Residual Learning for Image Recognition," *CVPR*, 2016. *(ResNet.)*
