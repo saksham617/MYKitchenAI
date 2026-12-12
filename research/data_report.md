@@ -130,3 +130,6 @@ Add roughly 10-15% for evaluating on the validation set every epoch. These model
 **Recommendation for T2: use Google Colab.** DeepLabV3 at 17-30 hours on your laptop is not realistic (and would heat and drain it). On a free Colab GPU (usually a T4) I expect it to be several times faster, though I have **not measured Colab**, so treat "a few hours per model" as a guess. Free Colab sessions also disconnect, so we would save a checkpoint every epoch. SegFormer-B0 is small enough that it might be feasible on the M3 at a lower resolution, and I can benchmark it once we are cleared to install the `transformers` library.
 
 **Decision for you before Phase 3:** run T1 on your M3 (about 3 hours total, all fine), and plan T2 for Colab. I won't install anything or start training until you say go.
+
+
+**Note (2026-12-12):** the Hugging Face copy matches the paper's counts (4,983 train / 2,135 test, 103 classes) but may not be byte-identical to the official FoodSeg103 files; we could not compare checksums with the authors' release.

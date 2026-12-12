@@ -36,7 +36,7 @@ This is a real, open research problem. A single dish has many ingredients that a
 
 So one dataset supports both tasks and the comparison is fair.
 
-**Our own Indian test set (important for marks):** about 80-150 photos we take ourselves (salads, sabzi, dal, thali), labelled with ingredient presence. We use it only for testing, to measure **domain shift**: how much accuracy drops from Western training photos to Indian food. This is an honest research finding and is easy to explain in the viva.
+**Our own Indian test set (FUTURE WORK: skipped for now, 2026-12-12; the report must say domain shift on Indian food is NOT measured):** about 80-150 photos we take ourselves (salads, sabzi, dal, thali), labelled with ingredient presence. We use it only for testing, to measure **domain shift**: how much accuracy drops from Western training photos to Indian food. This is an honest research finding and is easy to explain in the viva.
 
 **Optional:** Nutrition5k (Thames et al., CVPR 2021), for nutrition estimation, but only if time allows. It is large.
 
@@ -96,7 +96,7 @@ The app is no longer the focus. It only shows the model being used:
 | 2 | Download FoodSeg103, explore it (class counts, co-occurrence), make presence labels | `research/data_report.md` + charts |
 | 3 | T1 multi-label: baselines, 3 backbones, 3 losses, thresholds, CLIP | results table + PR curves |
 | 4 | T2 segmentation: DeepLabV3 vs SegFormer | mIoU table + mask examples |
-| 5 | Indian test set (collect + label) → domain shift | comparison table + error examples |
+| 5 | **FUTURE WORK (skipped 2026-12-12, decided by Saksham):** Indian test set (collect + label) → domain shift | comparison table + error examples |
 | 6 | Grad-CAM + diet rule check + salad demo | figures + small demo (notebook or Gradio, app optional) |
 | 7 | New report and slides | report built around the experiments |
 
